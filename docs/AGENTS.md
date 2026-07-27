@@ -45,8 +45,14 @@ These are hard rules, not preferences.
   two sentences or use a comma. The same goes for en-dashes.
 - No semicolons in prose. Use a period and start a new sentence.
 - No unnecessary parentheses. A parenthetical aside that pauses the
-  reader belongs in its own sentence. Parens are fine for a genuine
-  clarification, such as a default value or a one-word gloss.
+  reader belongs in its own sentence. A one-word gloss in parens is
+  fine. Anything longer is a sentence you have not written yet.
+- Do not pack settings into parentheses. A run of
+  `NAME (default X), OTHER (default Y)` is unreadable, and stuffing a
+  second clause in after a semicolon makes it worse. Put settings in a
+  table with a column for the name, the default, and the meaning.
+- Keep sentences short. One idea per sentence. If a sentence has more
+  than one comma, check whether it wants to be two.
 - No ASCII diagrams. Describe relationships in prose. A single inline
   arrow like `select -> hop -> answer` is fine, boxes and arrows are
   not.
