@@ -5,6 +5,7 @@
   * [Managing Prompts](v2/prompt-management.md)
   * [Capturing Stage I/O](v2/capturing-io.md)
   * [Using a Custom Scheduler](v2/custom-scheduler.md)
+  * [Using a Dynamic Stage Mapper](v2/stage-mapper.md)
 
 * **Orla v1**
   * [Quickstart](quickstart.md)
