@@ -156,9 +156,21 @@ Reconnect with the session ID from the list.
 orlactl kitten attach research SESSION_ID
 ```
 
-## Use the Sprites Go SDK
+## Use the Kittens API
 
-Configure the SDK with the same endpoint and token. With version 0.2.2 you can create a kitten, execute commands, reattach to a terminal, and restore a filesystem checkpoint.
+You can call Orla from any language. Use HTTP to create, list, or delete kittens and to save or restore filesystem checkpoints. To execute a command or reattach to a terminal, connect to the exec endpoint over WebSocket using the Sprites message format.
+
+List your kittens from your local terminal with the same endpoint and token you use for `orlactl`.
+
+```bash
+curl --fail --show-error --silent \
+  -H "Authorization: Bearer $ORLA_KITTEN_TOKEN" \
+  "$ORLA_ADDR/v1/sprites"
+```
+
+### Go example
+
+Create a kitten and run Python with the official Sprites Go SDK. We test these operations against `github.com/superfly/sprites-go` v0.2.2.
 
 ```go
 client := sprites.New(os.Getenv("ORLA_KITTEN_TOKEN"), sprites.WithBaseURL(os.Getenv("ORLA_ADDR")))
