@@ -598,13 +598,11 @@
       }
     }
 
-    /* One measure for title + body so the headline doesn’t outrun the copy */
     .hero__content {
       display: flex;
       flex-direction: column;
       gap: clamp(20px, 3vw, 28px);
       width: 100%;
-      max-width: 42rem;
       flex: 1 1 auto;
       min-width: 0;
     }
@@ -615,6 +613,7 @@
       line-height: 1.1;
       letter-spacing: -0.01em;
       color: var(--color-dark);
+      text-wrap: balance;
     }
 
     /*
@@ -640,6 +639,7 @@
       flex-direction: column;
       gap: 1rem;
       width: 100%;
+      max-width: 42rem;
     }
 
     /* Primary line: product promise */
