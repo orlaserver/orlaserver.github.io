@@ -2,7 +2,53 @@
 
 ## Managed agents in Kittens
 
-Use a named kitten when you want to run an agent on an Orla worker. In the example, you launch a Python agent from your terminal and read its saved result after it exits. You can then run the catalog tool loop in the same kitten through the `catalog` stage. [Run the repository example](https://github.com/harvard-cns/orla/tree/main/examples/kittens).
+Run a Python agent on an Orla worker and retrieve its result after the process exits. This example uses the Pydantic AI test model so you can try it without an inference account. Set `ORLA_ADDR` and `ORLA_KITTEN_TOKEN` for your deployment as described in the [Kittens guide](kittens.md).
+
+From your local terminal, create a kitten for this run.
+
+```bash
+orlactl kitten create status-demo
+```
+
+Install Pydantic AI on the worker.
+
+```bash
+orlactl kitten exec status-demo -- python -m pip install pydantic-ai-slim
+```
+
+Save the following Python code as `agent.py` on your local machine.
+
+```python
+from pathlib import Path
+
+from pydantic_ai import Agent
+from pydantic_ai.models.test import TestModel
+
+agent = Agent(TestModel(custom_output_text="kitten online"))
+result = agent.run_sync("Report status")
+Path("/tmp/agent-result").write_text(result.output)
+print(result.output)
+```
+
+From the directory containing `agent.py`, run the script on the worker. Your local shell reads the script and passes its source to Python inside the kitten. Expect `kitten online`.
+
+```bash
+orlactl kitten exec status-demo -- python -c "$(cat agent.py)"
+```
+
+Read the saved result in a second call. You should see `kitten online` again.
+
+```bash
+orlactl kitten exec status-demo -- cat /tmp/agent-result
+```
+
+Delete the kitten when you finish.
+
+```bash
+orlactl kitten rm status-demo
+```
+
+To run a model-backed agent in a kitten, follow the [catalog tool loop example](https://github.com/harvard-cns/orla/tree/main/examples/kittens#run-a-tool-loop-through-an-orla-stage).
 
 ## Configure inference for the framework examples
 
