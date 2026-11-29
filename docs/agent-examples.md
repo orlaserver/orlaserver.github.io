@@ -1,0 +1,171 @@
+# Agent examples
+
+Use Orla for the model calls inside an agent. In the Python examples, you
+set `X-Orla-Stage` to `catalog` on every model call. You also send a run ID
+to group the calls from the tool loop. For the Python examples, install
+uv and register a Chat Completions backend with tool support. Follow the
+[quickstart](quickstart.md) to start Orla and register the backend.
+
+Map the `catalog` stage to that backend. Use your backend's name if it differs
+from `gpt-4o`.
+
+```bash
+orlactl stage map catalog gpt-4o
+```
+
+## Pydantic Deep Agents
+
+Run the catalog example to calculate the price of one notebook and two pens.
+You use a local Python function to look up the prices. Pydantic Deep Agents
+handles the tool loop. The example prints the total, the run ID, and the
+completion IDs.
+
+Get the code and its lockfile from the Orla repository.
+
+```bash
+git clone https://github.com/harvard-cns/orla.git
+```
+
+Enter the Pydantic example directory.
+
+```bash
+cd orla/examples/react
+```
+
+Run the example with its locked dependencies. Expect a total of `$7.00`.
+Use Python 3.11.5 or later.
+
+```bash
+uv run --locked run.py
+```
+
+See the [Pydantic Deep Agents example source](https://github.com/harvard-cns/orla/tree/main/examples/react).
+
+## LangChain Deep Agents
+
+Use the same `catalog` stage with LangChain Deep Agents. Save the following
+code as `catalog_agent.py`. Use Chat Completions for this example by setting
+`use_responses_api=False`.
+
+```python
+from typing import Literal
+from uuid import uuid4
+
+from deepagents import create_deep_agent
+from langchain_openai import ChatOpenAI
+
+
+def lookup_price(item: Literal["notebook", "pen"]) -> int:
+    """Look up the catalog price in cents."""
+    return {"notebook": 450, "pen": 125}[item]
+
+
+run_id = str(uuid4())
+model = ChatOpenAI(
+    model="orla",
+    base_url="http://127.0.0.1:8081/v1",
+    api_key="orla",
+    use_responses_api=False,
+    default_headers={"X-Orla-Stage": "catalog", "X-Orla-Workflow-Run": run_id},
+)
+agent = create_deep_agent(
+    model=model,
+    tools=[lookup_price],
+    system_prompt="Look up each item before answering. Give the total in dollars.",
+)
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "How much do one notebook and two pens cost?"}]}
+)
+print(result["messages"][-1].text)
+print(f"Run ID: {run_id}")
+```
+
+Run the script with Python 3.11 or later. Use `--with` to install the two
+pinned packages for this command. Use `--no-project` to run the standalone
+script without a project configuration. Expect a total of `$7.00`.
+
+```bash
+uv run --no-project --with deepagents==0.7.43 --with langchain-openai==1.8.5 catalog_agent.py
+```
+
+Read the recent completions for the catalog stage. Match `workflow_run`
+to the run ID printed by either example.
+
+```bash
+curl http://localhost:8081/api/v1/stages/catalog/completions
+```
+
+## Claude Code
+
+Use a native Anthropic Messages backend that supports token counting.
+Register it with `orlactl`. The `anthropic-messages:` prefix selects the
+native protocol. Set `ANTHROPIC_API_KEY` in the daemon's environment.
+
+```bash
+orlactl backend create --name sonnet --endpoint https://api.anthropic.com \
+  --model anthropic-messages:claude-sonnet-5-5 --api-key-env ANTHROPIC_API_KEY
+```
+
+Map the `claude-code` stage to the registered backend.
+
+```bash
+orlactl stage map claude-code sonnet
+```
+
+Start Claude Code with Orla's root URL and the stage header. For a local
+daemon, use the placeholder token below. For a deployment behind an
+authenticating proxy, use a credential for that proxy.
+
+```bash
+ANTHROPIC_BASE_URL=http://127.0.0.1:8081 \
+  ANTHROPIC_AUTH_TOKEN=orla \
+  ANTHROPIC_CUSTOM_HEADERS='X-Orla-Stage: claude-code' \
+  claude --model claude-sonnet-5-5
+```
+
+See [Claude Code gateway configuration](https://code.claude.com/docs/en/llm-gateway).
+
+## Codex
+
+Register a native OpenAI Responses backend for Codex. The
+`openai-responses:` prefix selects the native protocol. Set `OPENAI_API_KEY`
+in the daemon's environment and choose a model available to that key.
+
+```bash
+orlactl backend create --name codex-model --endpoint https://api.openai.com/v1 \
+  --model openai-responses:gpt-6.1-sol --api-key-env OPENAI_API_KEY
+```
+
+Map the `codex` stage to the registered backend.
+
+```bash
+orlactl stage map codex codex-model
+```
+
+Save the following settings in `~/.codex/orla.config.toml`. Use HTTP for
+Responses requests and configure Codex to compact context locally. Keep
+a session on the same upstream account when you use chained Responses
+requests.
+
+```toml
+model = "gpt-6.1-sol"
+model_provider = "orla"
+
+[model_providers.orla]
+name = "Orla"
+base_url = "http://127.0.0.1:8081/v1"
+wire_api = "responses"
+supports_websockets = false
+http_headers = { "X-Orla-Stage" = "codex" }
+capabilities = { remote_compaction = "unsupported" }
+```
+
+Start Codex from your project directory. Use `--profile orla` to load the
+settings for this session.
+
+```bash
+codex --profile orla
+```
+
+See the [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
+and the [Orla inference reference](https://github.com/harvard-cns/orla/blob/main/docs/proxy.md#inference-formats).

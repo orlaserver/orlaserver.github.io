@@ -1,25 +1,8 @@
-* **Orla v2**
-  * [Quickstart](v2/quickstart.md)
-  * [Static Workflows](v2/static-workflows.md)
-  * [Dynamic Costs](v2/dynamic-costs.md)
-  * [Managing Prompts](v2/prompt-management.md)
-  * [Capturing Stage I/O](v2/capturing-io.md)
-  * [Using a Custom Scheduler](v2/custom-scheduler.md)
-  * [Using a Dynamic Stage Mapper](v2/stage-mapper.md)
-
-* **Orla v1**
+* **Getting started**
   * [Quickstart](quickstart.md)
-  * [Using Cost Policies](cost-policies.md)
-  * [Optimizing Latency](latency-routing.md)
-  * [Using Scheduling Policies](scheduling-policies.md)
-  * [Using Access Control](access-control.md)
-  * [Using the Memory Manager](memory-manager.md)
-  * [Using the Stage Mapper](stage-mapper.md)
-  * [Tool Calling](tool-calling.md)
-  * [Monitoring and Metrics](monitoring.md)
-  * [Orla with Ollama](orla-with-ollama.md)
-  * [Orla with vLLM](orla-with-vllm.md)
-  * [Orla with SGLang](orla-with-sglang.md)
-  * [API Reference](api-reference.md)
-  * [Docker Deployment](docker-deployment.md)
-  * [Community](community.md)
+  * [Agent examples](agent-examples.md)
+* **Operations**
+  * [Stage capture](capturing-io.md)
+  * [Dynamic pricing](dynamic-costs.md)
+  * [Dynamic stage mapping](stage-mapper.md)
+  * [Custom scheduling](custom-scheduler.md)

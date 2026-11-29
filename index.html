@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Orla: Runtime-Adaptive Execution Layer for AI Agents</title>
   <meta name="description"
-    content="Orla is a runtime-adaptive execution layer for AI agents. It routes each call to the right model and tunes that choice from real outcomes, optimizing cost and accuracy across SGLang, vLLM, Ollama, and OpenAI-compatible APIs.">
+    content="Run and monitor agents in production. Compare models and execution policies on the same workload.">
   <meta name="theme-color" content="#f8f4ef">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="/docs/orla_cat.png" type="image/png">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Orla: Runtime-Adaptive Execution Layer for AI Agents">
   <meta property="og:description"
-    content="Route each agent call to the right model and let Orla tune that choice from real outcomes, optimizing cost and accuracy across SGLang, vLLM, Ollama, and OpenAI-compatible APIs.">
+    content="Run and monitor agents in production. Compare models and execution policies on the same workload.">
   <meta property="og:image" content="https://orlaserver.github.io/docs/orla_banner_no_caption.png">
   <meta property="og:url" content="https://orlaserver.github.io">
   <meta property="og:site_name" content="Orla">
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Orla: Runtime-Adaptive Execution Layer for AI Agents">
   <meta name="twitter:description"
-    content="Route each agent call to the right model and let Orla tune that choice from real outcomes, optimizing cost and accuracy.">
+    content="Run and monitor agents in production. Compare models and execution policies on the same workload.">
   <meta name="twitter:image" content="https://orlaserver.github.io/docs/orla_banner_no_caption.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -259,65 +259,6 @@
 
     .navbar__end .github-star-badge {
       flex-shrink: 0;
-    }
-
-    /* Hover/focus callout under the star chip; must stack above .navbar (z-index 100). */
-    .star-hint {
-      position: fixed;
-      z-index: 110;
-      margin: 0;
-      padding: 14px 28px;
-      font-family: var(--font-heading);
-      font-size: clamp(16px, 1.45vw, 19px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--color-dark);
-      white-space: nowrap;
-      line-height: 1.2;
-      pointer-events: none;
-      visibility: hidden;
-      opacity: 0;
-      border-radius: 999px;
-      border: 1px solid rgba(19, 18, 38, 0.14);
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 6px 28px rgba(19, 18, 38, 0.12), 0 2px 8px rgba(19, 18, 38, 0.06), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
-      backdrop-filter: saturate(160%) blur(12px);
-      -webkit-backdrop-filter: saturate(160%) blur(12px);
-      transform: translateX(-50%) translateY(6px) scale(0.98);
-      transition: opacity 0.22s ease, visibility 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .star-hint::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: -7px;
-      width: 14px;
-      height: 14px;
-      margin-left: -7px;
-      background: rgba(255, 255, 255, 0.96);
-      border-left: 1px solid rgba(19, 18, 38, 0.14);
-      border-top: 1px solid rgba(19, 18, 38, 0.14);
-      transform: rotate(45deg);
-      box-shadow: -2px -2px 4px rgba(19, 18, 38, 0.04);
-    }
-
-    .star-hint.star-hint--show {
-      visibility: visible;
-      opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
-      box-shadow: 0 8px 32px rgba(19, 18, 38, 0.14), 0 2px 10px rgba(19, 18, 38, 0.08), 0 0 0 1px rgba(255, 200, 100, 0.25), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .star-hint {
-        transition: opacity 0.15s ease, visibility 0.15s ease;
-        transform: translateX(-50%);
-      }
-
-      .star-hint.star-hint--show {
-        transform: translateX(-50%);
-      }
     }
 
     .navbar__brand {
@@ -751,123 +692,11 @@
       gap: 10px;
     }
 
-    /* Orla mascot CTA: the pixel cat peeks into the hero whitespace with a comic
-       speech bubble, echoing the cat on the form's Thank You screen. */
-    .hero-cat {
+    .hero__mascot {
       flex: 0 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      width: clamp(208px, 21vw, 268px);
-      text-decoration: none;
-      color: var(--color-dark);
-    }
-
-    .hero-cat__bubble {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      background: #fff;
-      border: 2px solid var(--color-dark);
-      border-radius: 16px;
-      padding: 15px 17px;
-      box-shadow: 5px 6px 0 rgba(19, 18, 38, 0.12);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 1.55;
-      text-align: left;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      animation: cat-bubble-in 0.55s 1s both cubic-bezier(0.22, 1.2, 0.36, 1);
-    }
-
-    .hero-cat__bubble::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: -13px;
-      transform: translateX(-50%);
-      border-left: 11px solid transparent;
-      border-right: 11px solid transparent;
-      border-top: 13px solid var(--color-dark);
-    }
-
-    .hero-cat__bubble::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: -9px;
-      transform: translateX(-50%);
-      border-left: 8px solid transparent;
-      border-right: 8px solid transparent;
-      border-top: 10px solid #fff;
-      z-index: 1;
-    }
-
-    .hero-cat__msg strong {
-      font-weight: 600;
-    }
-
-    .hero-cat__cue {
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .hero-cat__arrow {
-      transition: transform 0.25s ease;
-    }
-
-    .hero-cat__avatar {
-      display: block;
-      animation: cat-bob 3.4s ease-in-out infinite;
-    }
-
-    .hero-cat__img {
-      width: clamp(104px, 11vw, 132px);
+      width: clamp(124px, 19vw, 240px);
       height: auto;
       image-rendering: pixelated;
-      image-rendering: crisp-edges;
-      transform-origin: bottom center;
-      transform: scaleX(-1);
-      transition: transform 0.3s cubic-bezier(0.22, 1.2, 0.36, 1);
-    }
-
-    .hero-cat:hover .hero-cat__bubble,
-    .hero-cat:focus-visible .hero-cat__bubble {
-      transform: translateY(-3px);
-      box-shadow: 6px 9px 0 rgba(19, 18, 38, 0.16);
-    }
-
-    .hero-cat:hover .hero-cat__arrow,
-    .hero-cat:focus-visible .hero-cat__arrow {
-      transform: translateX(4px);
-    }
-
-    .hero-cat:hover .hero-cat__img,
-    .hero-cat:focus-visible .hero-cat__img {
-      transform: scaleX(-1) scale(1.08) rotate(-4deg);
-    }
-
-    @keyframes cat-bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
-
-    @keyframes cat-bubble-in {
-      0% { opacity: 0; transform: translateY(10px) scale(0.9); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-cat__avatar,
-      .hero-cat__bubble { animation: none; }
-      .hero-cat__img,
-      .hero-cat__bubble,
-      .hero-cat__arrow { transition: none; }
     }
 
     .hero__github-tertiary {
@@ -1651,135 +1480,9 @@
       max-height: 64px;
     }
 
-    /* ── Code example section ── */
-    .code-example {
-      padding: clamp(56px, 10vh, 96px) 0;
-      background: var(--color-bg);
-      border-top: 1px solid var(--color-border);
-    }
-
-    .code-example__inner {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(20px, 3vw, 28px);
-    }
-
-    .code-example__header {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .code-example__eyebrow {
-      margin: 0;
-      font-family: var(--font-heading);
-      font-size: clamp(12px, 1.1vw, 13px);
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(19, 18, 38, 0.48);
-    }
-
-    .code-example__title {
-      margin: 0;
-      font-size: clamp(22px, 2.5vw, 30px);
-      font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      color: var(--color-dark);
-      text-wrap: balance;
-    }
-
-    .code-example__block {
-      position: relative;
-      border-radius: 14px;
-      border: 1px solid var(--color-border);
-      background: #1e1e2e;
-      box-shadow: 0 12px 40px rgba(19, 18, 38, 0.1);
-      overflow: hidden;
-    }
-
-    .code-example__bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 12px 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .code-example__dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .code-example__pre {
-      margin: 0;
-      padding: clamp(16px, 2vw, 24px);
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .code-example__pre code {
-      font-family: var(--font-mono);
-      font-size: clamp(13px, 1.15vw, 15px);
-      line-height: 1.7;
-      color: #cdd6f4;
-      white-space: pre;
-    }
-
-    .code-example__pre .cm-kw {
-      color: #cba6f7;
-    }
-
-    .code-example__pre .cm-fn {
-      color: #89b4fa;
-    }
-
-    .code-example__pre .cm-str {
-      color: #a6e3a1;
-    }
-
-    .code-example__pre .cm-num {
-      color: #fab387;
-    }
-
-    .code-example__pre .cm-cmt {
-      color: #6c7086;
-      font-style: italic;
-    }
-
-    .code-example__pre .cm-op {
-      color: #89dceb;
-    }
-
-    .code-example__cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(14px, 2vw, 20px);
-      align-items: start;
-    }
-
-    .code-example__col-label {
-      margin: 0 0 0.55rem;
-      font-family: var(--font-heading);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(19, 18, 38, 0.45);
-    }
-
-    .code-example__col-label--after {
-      color: #1f9d57;
-    }
-
-    @media (max-width: 768px) {
-      .code-example__cols {
-        grid-template-columns: 1fr;
-      }
+    .features__card-title a {
+      color: inherit;
+      text-underline-offset: 0.2em;
     }
 
     /* ── Why Orla section ── */
@@ -2160,7 +1863,7 @@
 
     @media (max-width: 1024px) {
       .hero__inner {
-        padding-top: 138px;
+        padding-top: 156px;
       }
 
       .hero__intro {
@@ -2171,10 +1874,6 @@
       .hero__main {
         flex-direction: column;
         align-items: center;
-      }
-
-      .hero-cat {
-        margin-top: 4px;
       }
 
       .hero__content {
@@ -2218,14 +1917,6 @@
       }
 
       .features__card {
-        text-align: left;
-      }
-
-      .code-example__inner {
-        text-align: center;
-      }
-
-      .code-example__block {
         text-align: left;
       }
 
@@ -2281,13 +1972,13 @@
         <div id="navbar-menu" class="navbar__menu">
           <div class="navbar__cluster">
             <nav class="navbar__links" aria-label="Primary">
-              <a href="/docs/#/v2/quickstart">Docs</a>
+              <a href="/docs/#/quickstart">Docs</a>
               <a href="https://arxiv.org/abs/2603.13605" target="_blank" rel="noopener noreferrer">Paper</a>
               <a href="#team">Team</a>
-              <a href="https://forms.gle/t4XK6pSBy3HTkLHk7" target="_blank" rel="noopener noreferrer">Work with us</a>
+              <a href="/docs/#/agent-examples">Examples</a>
             </nav>
             <div class="navbar__end">
-              <a id="github-star-badge" class="github-star-badge" href="https://github.com/harvard-cns/orla"
+              <a class="github-star-badge" href="https://github.com/harvard-cns/orla"
                 target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub — harvard-cns/orla">
                 <span class="github-star-badge__frame">
                   <img src="https://img.shields.io/github/stars/harvard-cns/orla?style=social"
@@ -2301,8 +1992,6 @@
     </div>
   </header>
 
-  <p id="star-hint-label" class="star-hint" aria-hidden="true">Star on GitHub</p>
-
   <main>
     <section class="hero">
       <div class="hero__inner">
@@ -2310,14 +1999,14 @@
           <div class="hero__main">
             <div class="hero__main-copy">
               <div class="hero__content">
-                <h1>Build Multi-Agent Systems That <span class="hero__title-accent">Scale</span></h1>
+                <h1>Build Agents That <span class="hero__title-accent">Scale</span></h1>
                 <div class="hero__text">
-                  <p class="hero__lead">Orla is a runtime-adaptive execution layer for agentic systems. It optimizes
-                    the infrastructure behind your agents for cost and accuracy, learning from production data in real time.</p>
+                  <p class="hero__lead">Orla is a runtime-adaptive execution layer for agents. You can monitor production runs
+                    and compare models or execution policies on the same workload.</p>
                 </div>
               </div>
               <div class="hero__actions">
-                <a class="hero__cta" href="/docs/#/v2/quickstart">Get Started</a>
+                <a class="hero__cta" href="/docs/#/quickstart">Get Started</a>
                 <a class="hero__paper-link" href="https://arxiv.org/abs/2603.13605" target="_blank"
                   rel="noopener noreferrer">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -2331,14 +2020,7 @@
                 </a>
               </div>
             </div>
-            <a class="hero-cat" href="https://forms.gle/t4XK6pSBy3HTkLHk7" target="_blank" rel="noopener noreferrer"
-              aria-label="Work with us: tell us about your agentic workflow and get free Anthropic and Bedrock credits">
-              <span class="hero-cat__bubble">
-                <span class="hero-cat__msg">Want to <strong>supercharge your agentic workflows</strong> with us? Free Anthropic + Bedrock credits to bring your vision to life.</span>
-                <span class="hero-cat__cue">Click me to signal your interest <span class="hero-cat__arrow">&rarr;</span></span>
-              </span>
-              <span class="hero-cat__avatar"><img class="hero-cat__img" src="docs/orla_cat.png" alt="Orla the cat mascot" /></span>
-            </a>
+            <img class="hero__mascot" src="docs/orla_cat.png" alt="" />
           </div>
         </div>
         <div class="container hero__diagram-band">
@@ -2381,15 +2063,15 @@
               <ul class="hero__arch-center-list">
                 <li>
                   <img src="docs/icon_cash.png" alt="" />
-                  Lower cost
+                  Execution policies
                 </li>
                 <li>
                   <img src="docs/icon_accuracy.png" alt="" />
-                  Higher accuracy
+                  Cost and latency
                 </li>
                 <li>
                   <img src="docs/icon_adaptability.png" alt="" />
-                  Adapts at runtime
+                  Run records
                 </li>
               </ul>
             </div>
@@ -2423,24 +2105,23 @@
     <section class="why-orla" id="why-orla">
       <div class="container why-orla__inner">
         <div class="why-orla__header reveal">
-          <!-- <p class="why-orla__eyebrow">Why Orla</p> -->
-          <h2 class="why-orla__title">Why Use Orla For Your Agentic Applications</h2>
+          <h2 class="why-orla__title">Monitoring and Experimentation</h2>
         </div>
         <ul class="why-orla__grid reveal">
           <li class="why-orla__item">
-            <p class="why-orla__item-title">Optimizes cost and accuracy</p>
-            <p class="why-orla__item-desc">Route each stage of your agent to the model that fits it. Orla learns
-              from real outcomes and shifts work to the cheapest model that holds quality.</p>
+            <p class="why-orla__item-title">Inspect agent runs</p>
+            <p class="why-orla__item-desc">Group model and tool calls by run. Compare cost and latency by stage.
+              Enable capture to inspect individual requests and responses.</p>
           </li>
           <li class="why-orla__item">
-            <p class="why-orla__item-title">Backend-agnostic</p>
-            <p class="why-orla__item-desc">Route stages to SGLang, vLLM, Ollama, or any OpenAI-compatible cloud API.
-              Mix and match backends without changing your agent.</p>
+            <p class="why-orla__item-title">Change execution policies live</p>
+            <p class="why-orla__item-desc">Choose which backend serves each stage. Set a scheduling policy to
+              prioritize requests waiting for a backend.</p>
           </li>
           <li class="why-orla__item">
-            <p class="why-orla__item-title">Adapts at runtime</p>
-            <p class="why-orla__item-desc">Orla shadow-tests model changes against real traffic and promotes only the
-              ones that improve cost and quality, so your agents keep getting better with no redeploys.</p>
+            <p class="why-orla__item-title">Run controlled experiments</p>
+            <p class="why-orla__item-desc">Run the same tasks under different configurations. Compare cost and
+              latency alongside quality ratings before applying a change in production.</p>
           </li>
         </ul>
       </div>
@@ -2458,67 +2139,38 @@
       </div>
     </section>
 
-    <section class="code-example" id="example">
-      <div class="container code-example__inner">
-        <div class="code-example__header reveal">
-          <p class="code-example__eyebrow">Drop-in integration</p>
-          <h2 class="code-example__title">Add Orla in One Change</h2>
+    <section class="features" id="examples" aria-labelledby="examples-heading">
+      <div class="container features__inner">
+        <div class="features__intro reveal">
+          <h2 id="examples-heading" class="features__title">Agent examples</h2>
         </div>
-        <div class="code-example__cols reveal">
-          <div>
-            <p class="code-example__col-label">Before</p>
-            <div class="code-example__block">
-              <div class="code-example__bar">
-                <span class="code-example__dot"></span>
-                <span class="code-example__dot"></span>
-                <span class="code-example__dot"></span>
-              </div>
-              <pre class="code-example__pre"><code><span class="cm-kw">from</span> openai <span class="cm-kw">import</span> OpenAI
-
-client <span class="cm-op">=</span> OpenAI(api_key<span class="cm-op">=</span>KEY)
-
-<span class="cm-kw">def</span> call(prompt):
-    <span class="cm-kw">return</span> client.chat.completions.create(
-        model<span class="cm-op">=</span><span class="cm-str">"gpt-5.1"</span>,
-        messages<span class="cm-op">=</span>[{<span class="cm-str">"role"</span>: <span class="cm-str">"user"</span>, <span class="cm-str">"content"</span>: prompt}],
-    )</code></pre>
-            </div>
-          </div>
-          <div>
-            <p class="code-example__col-label code-example__col-label--after">After</p>
-            <div class="code-example__block">
-              <div class="code-example__bar">
-                <span class="code-example__dot"></span>
-                <span class="code-example__dot"></span>
-                <span class="code-example__dot"></span>
-              </div>
-              <pre class="code-example__pre"><code><span class="cm-kw">from</span> openai <span class="cm-kw">import</span> OpenAI
-
-client <span class="cm-op">=</span> OpenAI(
-    base_url<span class="cm-op">=</span><span class="cm-str">"http://localhost:8081/v1"</span>,
-    api_key<span class="cm-op">=</span>KEY,
-)
-
-<span class="cm-kw">def</span> call(prompt, stage):
-    <span class="cm-kw">return</span> client.chat.completions.create(
-        model<span class="cm-op">=</span><span class="cm-str">"set-by-orla"</span>,
-        messages<span class="cm-op">=</span>[{<span class="cm-str">"role"</span>: <span class="cm-str">"user"</span>, <span class="cm-str">"content"</span>: prompt}],
-        extra_headers<span class="cm-op">=</span>{<span class="cm-str">"X-Orla-Stage"</span>: stage},
-    )</code></pre>
-            </div>
-          </div>
-        </div>
+        <ul class="features__grid reveal">
+          <li class="features__card">
+            <h3 class="features__card-title"><a href="/docs/#/agent-examples?id=pydantic-deep-agents">Pydantic Deep Agents</a></h3>
+            <p class="features__card-text">Run a tool loop and inspect the calls under one run ID.</p>
+          </li>
+          <li class="features__card">
+            <h3 class="features__card-title"><a href="/docs/#/agent-examples?id=langchain-deep-agents">LangChain Deep Agents</a></h3>
+            <p class="features__card-text">Connect the catalog tool example to an Orla stage.</p>
+          </li>
+          <li class="features__card">
+            <h3 class="features__card-title"><a href="/docs/#/agent-examples?id=claude-code">Claude Code</a></h3>
+            <p class="features__card-text">Connect Claude Code through the Anthropic Messages API.</p>
+          </li>
+          <li class="features__card">
+            <h3 class="features__card-title"><a href="/docs/#/agent-examples?id=codex">Codex</a></h3>
+            <p class="features__card-text">Connect Codex through the OpenAI Responses API.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section class="about" id="overview" aria-labelledby="about-heading">
       <div class="container about__inner">
-        <h2 id="about-heading" class="about__title reveal">Under the Hood</h2>
+        <h2 id="about-heading" class="about__title reveal">Execution and measurement</h2>
         <div class="about__body">
-          <p class="reveal">Your agent tags each call with a stage and sends it to Orla. Orla routes the call to
-            the mapped backend, records what it cost and how it went, and a mapper retunes the mapping from
-            those outcomes. The result is lower cost and higher accuracy with no changes to your agent.</p>
-          <p class="about__components-intro reveal">Three core components make this work:</p>
+          <p class="reveal">Send each call with a stage name that identifies its purpose. Set backend assignments
+            and scheduling policies in Orla. Use the run records and your own evaluations to measure the results.</p>
           <ul class="about__components reveal">
             <li class="about__component">
               <div class="about__component-icon" aria-hidden="true">
@@ -2531,9 +2183,9 @@ client <span class="cm-op">=</span> OpenAI(
                   <path d="M12 12V8" />
                 </svg>
               </div>
-              <p class="about__component-name">Stage Router</p>
-              <p class="about__component-desc">An OpenAI-compatible proxy that routes each tagged call to the backend
-                currently mapped to that stage, across heterogeneous infrastructure.</p>
+              <p class="about__component-name">Inference APIs</p>
+              <p class="about__component-desc">Connect through OpenAI Chat Completions, OpenAI Responses,
+                Anthropic Messages, or Gemini GenerateContent.</p>
             </li>
             <li class="about__component">
               <div class="about__component-icon" aria-hidden="true">
@@ -2544,9 +2196,9 @@ client <span class="cm-op">=</span> OpenAI(
                   <polyline points="2 12 12 17 22 12" />
                 </svg>
               </div>
-              <p class="about__component-name">Telemetry</p>
-              <p class="about__component-desc">Records cost, latency, and the quality ratings you report for every call,
-                giving the mapper a live signal to learn from.</p>
+              <p class="about__component-name">Completion records</p>
+              <p class="about__component-desc">Read the backend, latency, and usage for each completion.
+                Use the completion ID to submit feedback.</p>
             </li>
             <li class="about__component">
               <div class="about__component-icon" aria-hidden="true">
@@ -2557,9 +2209,9 @@ client <span class="cm-op">=</span> OpenAI(
                   <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
                 </svg>
               </div>
-              <p class="about__component-name">Runtime Mapper</p>
-              <p class="about__component-desc">Reads the telemetry and remaps each stage to the model that best balances
-                cost and accuracy, shadow-testing changes before it promotes them.</p>
+              <p class="about__component-name">Custom policies</p>
+              <p class="about__component-desc">Connect your own services to choose a backend for a request or
+                decide which queued request to start next.</p>
             </li>
           </ul>
         </div>
@@ -2616,9 +2268,8 @@ client <span class="cm-op">=</span> OpenAI(
         <div class="features__intro reveal" id="features-intro">
           <p class="features__eyebrow">Portable deployments</p>
           <h2 id="features-heading" class="features__title">Build Your Agents Once, Ship Them Anywhere</h2>
-          <p class="features__lead">Build your agents once. Test and run them consistently
-            across&nbsp;your&nbsp;stack.</p>
-          <p class="features__sub">Mix private infrastructure and cloud models in the same agent when you need both.</p>
+          <p class="features__lead">Use local models during development and connect to private or hosted
+            backends in production.</p>
         </div>
         <ul class="features__grid reveal" aria-describedby="features-intro">
           <li class="features__card">
@@ -2631,8 +2282,7 @@ client <span class="cm-op">=</span> OpenAI(
               </svg>
             </div>
             <h3 class="features__card-title">Local machine</h3>
-            <p class="features__card-text">Develop and debug with the same runtime
-              you&nbsp;ship&nbsp;to&nbsp;production.</p>
+            <p class="features__card-text">Use a local backend to develop and debug your agent.</p>
           </li>
           <li class="features__card">
             <div class="features__card-icon" aria-hidden="true">
@@ -2645,7 +2295,7 @@ client <span class="cm-op">=</span> OpenAI(
               </svg>
             </div>
             <h3 class="features__card-title">CI</h3>
-            <p class="features__card-text">Gate merges with the same agent runtime you run&nbsp;locally.</p>
+            <p class="features__card-text">Replay a fixed set of tasks to check a change before merging.</p>
           </li>
           <li class="features__card">
             <div class="features__card-icon" aria-hidden="true">
@@ -2669,8 +2319,7 @@ client <span class="cm-op">=</span> OpenAI(
               </svg>
             </div>
             <h3 class="features__card-title">Cloud models</h3>
-            <p class="features__card-text">Use hosted APIs alone or beside private backends. One agent, mixed backends,
-              tuned for cost and&nbsp;accuracy.</p>
+            <p class="features__card-text">Connect to hosted model APIs alongside your local or private backends.</p>
           </li>
         </ul>
       </div>
@@ -2726,7 +2375,7 @@ client <span class="cm-op">=</span> OpenAI(
       <div class="site-footer__grid">
         <div class="site-footer__col">
           <p class="site-footer__col-title">Project</p>
-          <a href="/docs/#/v2/quickstart">Documentation</a>
+          <a href="/docs/#/quickstart">Documentation</a>
           <a href="https://github.com/harvard-cns/orla" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://arxiv.org/abs/2603.13605" target="_blank" rel="noopener noreferrer">Paper (arXiv)</a>
         </div>
@@ -2750,56 +2399,6 @@ client <span class="cm-op">=</span> OpenAI(
         <a href="https://www.flaticon.com/" target="_blank" rel="noopener noreferrer">Flaticon</a>.</p>
     </div>
   </div>
-
-  <script>
-    (function () {
-      var btn = document.getElementById('hero-copy-install');
-      var code = document.getElementById('hero-install-cmd');
-      if (!btn || !code) return;
-
-      function getCommand() {
-        return code.textContent.replace(/\s+/g, ' ').trim();
-      }
-
-      btn.addEventListener('click', function () {
-        var text = getCommand();
-        var reset = function () {
-          btn.classList.remove('is-copied');
-          btn.setAttribute('aria-label', 'Copy install command');
-        };
-
-        function onDone() {
-          btn.classList.add('is-copied');
-          btn.setAttribute('aria-label', 'Copied to clipboard');
-          clearTimeout(btn._copyReset);
-          btn._copyReset = setTimeout(reset, 2000);
-        }
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(onDone).catch(function () {
-            fallbackCopy(text, onDone);
-          });
-        } else {
-          fallbackCopy(text, onDone);
-        }
-      });
-
-      function fallbackCopy(text, done) {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          done();
-        } catch (e) { /* ignore */ }
-        document.body.removeChild(ta);
-      }
-    })();
-  </script>
 
   <script>
     (function () {
@@ -2848,129 +2447,6 @@ client <span class="cm-op">=</span> OpenAI(
     })();
   </script>
 
-  <script>
-    (function () {
-      var mqMobile = window.matchMedia('(max-width: 767px)');
-
-      function isMobileNav() {
-        return mqMobile.matches;
-      }
-
-      function shouldSkipStarHint() {
-        return isMobileNav();
-      }
-
-      var badge = document.getElementById('github-star-badge');
-      var label = document.getElementById('star-hint-label');
-      var header = document.querySelector('header.navbar');
-      if (!badge || !label) return;
-
-      var raf = null;
-      var hintActive = false;
-      var introActive = !isMobileNav();
-      var placeRetryCount = 0;
-
-      function shouldShowHint() {
-        return hintActive || introActive;
-      }
-
-      function setHintActive(on) {
-        hintActive = on;
-        if (!on) {
-          placeRetryCount = 0;
-          if (!introActive) label.classList.remove('star-hint--show');
-          return;
-        }
-        if (shouldSkipStarHint()) {
-          label.classList.remove('star-hint--show');
-          return;
-        }
-        placeLabel();
-        schedulePlace();
-      }
-
-      function placeLabel() {
-        if (shouldSkipStarHint()) {
-          label.classList.remove('star-hint--show');
-          return;
-        }
-        var r = badge.getBoundingClientRect();
-        if (r.width < 2 || r.height < 2) {
-          if (shouldShowHint() && placeRetryCount < 90) {
-            placeRetryCount++;
-            schedulePlace();
-          }
-          return;
-        }
-        placeRetryCount = 0;
-        var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
-        var underBadge = r.bottom + 10;
-        var topPx = Math.max(underBadge, headerBottom + 8) + 14;
-        label.style.left = r.left + r.width / 2 + 'px';
-        label.style.top = topPx + 'px';
-        if (shouldShowHint()) {
-          label.classList.add('star-hint--show');
-        } else {
-          label.classList.remove('star-hint--show');
-        }
-      }
-
-      function schedulePlace() {
-        if (raf) cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(function () {
-          raf = null;
-          placeLabel();
-        });
-      }
-
-      badge.addEventListener('mouseenter', function () {
-        setHintActive(true);
-      });
-      badge.addEventListener('mouseleave', function () {
-        setHintActive(false);
-      });
-      badge.addEventListener('focus', function () {
-        setHintActive(true);
-      });
-      badge.addEventListener('blur', function () {
-        setHintActive(false);
-      });
-
-      window.addEventListener('resize', schedulePlace, { passive: true });
-      window.addEventListener('scroll', schedulePlace, { passive: true });
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(schedulePlace);
-      }
-      var img = badge.querySelector('img');
-      if (img && !img.complete) {
-        img.addEventListener('load', schedulePlace, { passive: true });
-      }
-
-      schedulePlace();
-
-      var introTimer = null;
-      if (introActive) {
-        introTimer = window.setTimeout(function () {
-          introTimer = null;
-          introActive = false;
-          if (!hintActive) label.classList.remove('star-hint--show');
-        }, 5000);
-      }
-
-      mqMobile.addEventListener('change', function () {
-        if (isMobileNav()) {
-          if (introTimer) {
-            clearTimeout(introTimer);
-            introTimer = null;
-          }
-          introActive = false;
-          hintActive = false;
-          label.classList.remove('star-hint--show');
-        }
-        schedulePlace();
-      });
-    })();
-  </script>
 
   <script>
     (function () {

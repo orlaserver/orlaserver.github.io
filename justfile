@@ -23,4 +23,4 @@ open:
 check:
     curl -sf -o /dev/null -w "/                      %{http_code}\n" "{{ base }}/"
     curl -sf -o /dev/null -w "/docs/index.html       %{http_code}\n" "{{ base }}/docs/index.html"
-    curl -sf -o /dev/null -w "/docs/v2/quickstart.md %{http_code}\n" "{{ base }}/docs/v2/quickstart.md"
+    curl -sf -o /dev/null -w "/docs/quickstart.md %{http_code}\n" "{{ base }}/docs/quickstart.md"
