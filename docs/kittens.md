@@ -146,7 +146,7 @@ curl --fail --show-error --silent \
 
 Create a fresh kitten on Orla. Deploy your agent code and dependencies there and copy over any application data you need. Start a new session and take a new checkpoint on Orla. Existing Fly sessions and checkpoint IDs belong to the original deployment.
 
-Run a representative command through your application before switching traffic. For execution and terminal reattachment, use the direct WebSocket endpoints. Use a terminal session if your command needs input. Foreground commands return line-oriented text. For the message format, see Fly’s [command execution protocol](https://docs.fly.io/sprites/api/websockets/execute-command) and [session attachment protocol](https://docs.fly.io/sprites/api/websockets/attach-to-exec-session).
+Run a representative command through your application before switching traffic. To execute a command over WebSocket, use the [Sprites message format](https://docs.fly.io/sprites/api/websockets/execute-command). To reconnect to a running terminal, use the [session attachment protocol](https://docs.fly.io/sprites/api/websockets/attach-to-exec-session). Use a terminal session if your command needs input. Foreground commands return line-oriented text.
 
 We test execution, terminal reattachment, and checkpoint restore with Fly’s Sprites Go SDK v0.2.2. If you use another client, exercise the same operations your application uses against a test kitten.
 
