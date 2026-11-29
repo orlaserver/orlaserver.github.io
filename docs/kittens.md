@@ -6,7 +6,9 @@ In the proposed worker pool, four agents share three slots. Luna, Olive, and Cle
 
 ![Three occupied slots in both turns. Hazel takes Olive’s place in slot 2, and Olive’s saved state appears under Stored Checkpoints.](kitten-checkpoint.png)
 
-Today you can save Olive’s files in a checkpoint. Olive keeps running. To return to those files later, restore the checkpoint and restart the agent. If you delete Olive, you also delete her checkpoints. The missing step in the proposed pool is a way to free Olive’s slot for Hazel and still keep Olive’s files for her next run.
+An operator with direct access to OpenSandbox can make this swap manually. Set `OPEN_SANDBOX_DOMAIN` and leave `ORLA_KITTEN_TOKEN` unset to use the direct-worker CLI. Save Olive’s checkpoint ID and wait for `checkpoint-status` to report `Ready` before removing her sandbox. Later, use `orlactl kitten create olive --snapshot "$checkpoint"` to recover her files.
+
+Through the managed Orla API, deleting Olive also deletes her checkpoints. Orla has no setting to limit the pool to three running kittens or to select which kitten gives up a slot.
 
 ## Connect to Orla
 
