@@ -1207,11 +1207,23 @@
 
     .features__grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: clamp(14px, 2vw, 20px);
       margin: 0;
       padding: 0;
       list-style: none;
+    }
+
+    @media (max-width: 1199px) {
+      .features__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 599px) {
+      .features__grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .features__card {
@@ -1975,7 +1987,6 @@
               <a href="/docs/#/quickstart">Docs</a>
               <a href="https://arxiv.org/abs/2603.13605" target="_blank" rel="noopener noreferrer">Paper</a>
               <a href="#team">Team</a>
-              <a href="/docs/#/agent-examples">Examples</a>
             </nav>
             <div class="navbar__end">
               <a class="github-star-badge" href="https://github.com/harvard-cns/orla"

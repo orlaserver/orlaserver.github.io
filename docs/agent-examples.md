@@ -3,14 +3,15 @@
 Use Orla for the model calls inside an agent. In the Python examples, you
 set `X-Orla-Stage` to `catalog` on every model call. You also send a run ID
 to group the calls from the tool loop. For the Python examples, install
-uv and register a Chat Completions backend with tool support. Follow the
-[quickstart](quickstart.md) to start Orla and register the backend.
+uv and follow the [quickstart](quickstart.md) to register a local Ollama
+backend. You can also use another Chat Completions backend with tool support.
+The Python clients use `orla` as a placeholder key for the local daemon.
 
 Map the `catalog` stage to that backend. Use your backend's name if it differs
-from `gpt-4o`.
+from `local-qwen`.
 
 ```bash
-orlactl stage map catalog gpt-4o
+orlactl stage map catalog local-qwen
 ```
 
 ## Pydantic Deep Agents

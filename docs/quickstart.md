@@ -1,10 +1,24 @@
 # Quickstart
 
-Run Orla locally, register an inference backend, and send a request tagged
-with an Orla stage. You need Go 1.27.4 or later, an empty Postgres 14+
-database, and an OpenAI API key for the example.
+Run a local model through Orla and inspect the resulting call. You need
+Go 1.27.4 or later, an empty Postgres 14+ database, and
+[Ollama](https://ollama.com/download). You can follow this guide without an
+API key.
 
 ## Local setup
+
+Start Ollama. If you installed only the CLI, run the following command in
+its own terminal.
+
+```bash
+ollama serve
+```
+
+Download Qwen3 4B for local inference. The model takes about 2.5 GB.
+
+```bash
+ollama pull qwen3:4b
+```
 
 Install the Orla daemon.
 
@@ -25,12 +39,6 @@ and database name with your own.
 export ORLA_DATABASE_URL='postgres://user:password@localhost:5432/orla?sslmode=disable'
 ```
 
-Set your OpenAI API key in the shell where you will start Orla.
-
-```bash
-export OPENAI_API_KEY='replace-with-your-key'
-```
-
 Start the daemon. On first startup, Orla creates its tables in Postgres.
 Leave the daemon running and use another terminal for the remaining commands.
 
@@ -46,21 +54,20 @@ curl -i http://localhost:8081/readyz
 
 ## First request
 
-Register an OpenAI Chat Completions backend. Use `--name` to set the name
-you will use in Orla. Use `--endpoint` for the provider's base URL and
-`--model` for its provider-prefixed model ID. Use `--api-key-env` to name
-the key in the daemon's environment.
+Register Qwen3 as a backend named `local-qwen`. Point `--endpoint` at
+Ollama's local Chat Completions base URL. Set `--model` to the model ID
+with the `ollama:` prefix.
 
 ```bash
-orlactl backend create --name gpt-4o --endpoint https://api.openai.com/v1 \
-  --model openai:gpt-4o --api-key-env OPENAI_API_KEY
+orlactl backend create --name local-qwen --endpoint http://localhost:11434/v1 \
+  --model ollama:qwen3:4b
 ```
 
 A stage identifies the purpose of a call. Map the `answer` stage to the
 backend you just registered.
 
 ```bash
-orlactl stage map answer gpt-4o
+orlactl stage map answer local-qwen
 ```
 
 Send a Chat Completions request to Orla. Use `X-Orla-Stage` to select the

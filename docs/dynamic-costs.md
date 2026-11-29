@@ -5,11 +5,11 @@ over time. Return both rates in USD per million tokens. Orla polls the
 endpoint and uses the latest valid rates to calculate completion costs.
 Follow the [quickstart](quickstart.md) to register a backend.
 
-Set the cost source on that backend. Replace `gpt-4o` with its name and
+Set the cost source on that backend. Replace `local-qwen` with its name and
 use the URL of your price service.
 
 ```bash
-curl -X PATCH http://localhost:8081/api/v1/backends/gpt-4o \
+curl -X PATCH http://localhost:8081/api/v1/backends/local-qwen \
   -H 'Content-Type: application/json' \
   -d '{"cost_source":"http://127.0.0.1:9090/"}'
 ```
