@@ -2,29 +2,17 @@
 
 Use a kitten to install an agent harness, run it, and keep its files between commands. You can also checkpoint the filesystem and start another kitten from the checkpoint.
 
-## Connect to a worker
+## Connect to Orla
 
-Set up an [OpenSandbox server](https://github.com/alibaba/OpenSandbox/tree/main/server) with the Docker backend for local development. Use a trusted worker and client for this setup. For a shared service, provision tenant isolation and per-user access controls before admitting users.
+Ask your operator for the Orla endpoint and a kitten access token. Set `ORLA_ADDR` to the endpoint and `ORLA_KITTEN_TOKEN` to the token in your shell. Anyone with this token can manage all kittens on the endpoint. Use a separate deployment for each trust boundary.
 
-Install the CLI with Go.
+Install the CLI from the same revision as your Orla server.
 
 ```bash
 go install github.com/harvard-cns/orla/cmd/orlactl@main
 ```
 
-Set the address of your OpenSandbox server. Use a hostname and port.
-
-```bash
-export OPEN_SANDBOX_DOMAIN=localhost:8080
-```
-
-Select HTTP for a loopback server. Use HTTPS for a remote deployment.
-
-```bash
-export OPEN_SANDBOX_PROTOCOL=http
-```
-
-For an authenticated server, set `OPEN_SANDBOX_API_KEY` to its access key. Use your inference provider's credentials separately inside your agent setup.
+Operators need PostgreSQL and an [OpenSandbox worker](https://github.com/alibaba/OpenSandbox/tree/main/server) with PTY and snapshot support. On the Orla server, set `ORLA_KITTEN_TOKEN`, `OPEN_SANDBOX_DOMAIN`, `OPEN_SANDBOX_PROTOCOL`, and the worker credential `OPEN_SANDBOX_API_KEY`. Use HTTPS for remote connections. Keep worker credentials on the server.
 
 ## Run a harness
 
@@ -55,7 +43,7 @@ print(result.output)
 '
 ```
 
-For your own agent, use an image containing its code and dependencies. Pass its usual launch command to `orlactl kitten exec`. To send inference requests through Orla, configure the harness with an Orla proxy URL reachable from the worker and a stage header.
+For your own agent, install its code and dependencies inside the kitten. Pass its usual launch command to `orlactl kitten exec`. To send inference requests through Orla, configure the harness with an Orla proxy URL reachable from the worker and a stage header.
 
 For example, if your image includes a Python agent at `/app/agent.py`, export its endpoint and credential locally. Pass those variables by name for the invocation.
 
@@ -71,38 +59,63 @@ Request a checkpoint after your agent has saved its session and finished writing
 snapshot=$(orlactl kitten checkpoint research)
 ```
 
-Check the snapshot state. Wait for the snapshot to become ready before restoring.
+Restore the saved files under the same kitten name. Restoring replaces the running environment and ends its processes.
 
 ```bash
-orlactl kitten checkpoint-status "$snapshot"
+orlactl kitten restore research "$snapshot"
 ```
 
-Create a second kitten from the saved filesystem on the same server.
+Read the saved agent result.
 
 ```bash
-orlactl kitten create restored --snapshot "$snapshot"
+orlactl kitten exec research -- cat /tmp/agent-result
 ```
 
-Read the result from the restored kitten.
+## Reconnect to a running program
+
+Start an interactive shell. You can launch an agent from this shell.
 
 ```bash
-orlactl kitten exec restored -- cat /tmp/agent-result
+orlactl kitten exec -t research -- sh
 ```
 
-Delete the restored kitten when you finish.
+If your connection drops, list the sessions for this kitten.
 
 ```bash
-orlactl kitten rm restored
+orlactl kitten sessions research
 ```
 
-Delete the original kitten to release its resources.
+Reconnect with the session ID from the list.
+
+```bash
+orlactl kitten attach research SESSION_ID
+```
+
+## Use the Sprites Go SDK
+
+Configure the SDK with the same endpoint and token. With version 0.2.2 you can create a kitten, execute commands, reattach to a terminal, and restore a filesystem checkpoint.
+
+```go
+client := sprites.New(os.Getenv("ORLA_KITTEN_TOKEN"), sprites.WithBaseURL(os.Getenv("ORLA_ADDR")))
+kitten, err := client.CreateSprite(ctx, "research", nil)
+if err != nil {
+    return err
+}
+return kitten.CommandContext(ctx, "python", "--version").Run()
+```
+
+For interactive input, use a terminal session. Foreground commands return text one line at a time. Use checkpoints to preserve files. To keep a live process, disconnect from its terminal and attach again later.
+
+Delete the kitten and its checkpoints when you finish.
 
 ```bash
 orlactl kitten rm research
 ```
 
-Delete the checkpoint to release its storage.
+## Test a deployment
+
+From an Orla checkout, run the integration test against a disposable deployment. Use an operator token for that deployment. The test creates a kitten, disconnects from a running shell, reattaches, restores a checkpoint, and deletes the kitten.
 
 ```bash
-orlactl kitten rm-checkpoint "$snapshot"
+ORLA_KITTEN_TEST_URL="$ORLA_ADDR" go test -race ./internal/kittens -count=1 -run '^TestReconnectAndRestore$'
 ```
