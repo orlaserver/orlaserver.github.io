@@ -6,7 +6,7 @@
 
 ![Three occupied slots in both turns. Hazel takes Olive’s place in slot 2, and Olive’s saved state appears under Stored Checkpoints.](kitten-checkpoint.png)
 
-Today you can checkpoint and restore a running kitten. Releasing its worker while retaining the checkpoint for later use would require a new lifecycle operation. Deleting the kitten also deletes its checkpoints.
+Today you can save Olive’s files in a checkpoint. Olive keeps running. To return to those files later, restore the checkpoint and restart the agent. If you delete Olive, you also delete her checkpoints. The missing step in the proposed pool is a way to free Olive’s slot for Hazel and still keep Olive’s files for her next run.
 
 ## Connect to Orla
 
