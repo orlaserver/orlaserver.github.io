@@ -24,7 +24,7 @@ orlactl kitten create research
 
 ## Run a Python agent
 
-Open a shell in the kitten with `-t` to get an interactive terminal. Run the installation and script commands inside this shell.
+Open a shell in the kitten with `-t` to get an interactive terminal. Use this shell for the rest of the Python example.
 
 ```bash
 orlactl kitten exec -t research -- sh
@@ -36,10 +36,9 @@ Install Pydantic AI for the example.
 python -m pip install pydantic-ai-slim
 ```
 
-Save the agent as `agent.py`. With the test model you can run it without an inference account.
+Inside the kitten, save the following Python code as `agent.py`. You can run it with the test model without an inference account.
 
-```bash
-cat > agent.py <<'PYTHON'
+```python
 from pathlib import Path
 
 from pydantic_ai import Agent
@@ -49,7 +48,6 @@ agent = Agent(TestModel(custom_output_text="kitten online"))
 result = agent.run_sync("Report status")
 Path("/tmp/agent-result").write_text(result.output)
 print(result.output)
-PYTHON
 ```
 
 Run the script. You should see `kitten online`.
