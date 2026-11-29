@@ -2,7 +2,7 @@
 
 Orla Kittens is an open-source, self-hosted alternative to [Fly.io’s Sprites](https://fly.io/sprites/) for running agents in persistent sandboxes. You can disconnect from a running agent and reattach to the same process later. To roll back file changes, save a filesystem checkpoint and restore it under the same kitten name.
 
-**Proposed worker pool.** Four agents can share three worker slots if you keep idle agents on disk. In this example, Luna keeps running. You save Olive’s disk state and stop its process to free slot 2. You then start Hazel from its saved state in slot 3. Slot 2 stays available for another agent.
+**Proposed worker pool.** Four agents share three worker slots in this example. A frozen agent keeps its saved disk state and occupies no slot. In this example, Luna keeps running. You save Olive’s disk state and stop its process to free slot 2. You then start Hazel from its saved state in slot 3. Slot 2 stays available for another agent.
 
 ![Four agents share three worker slots. Stopping Olive frees slot 2. Restoring Hazel uses slot 3. Cleo stays on disk.](kitten-checkpoint.png)
 
