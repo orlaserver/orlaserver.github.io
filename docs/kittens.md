@@ -1,6 +1,6 @@
 # Run an agent in a kitten
 
-Orla Kittens is an open-source, self-hosted alternative to Fly.io’s Sprites for running agents in persistent sandboxes. You can disconnect from a running agent and reattach to the same process later. To roll back file changes, save a filesystem checkpoint and restore it under the same kitten name.
+Orla Kittens is an open-source, self-hosted alternative to [Fly.io’s Sprites](https://sprites.dev/) for running agents in persistent sandboxes. You can disconnect from a running agent and reattach to the same process later. To roll back file changes, save a filesystem checkpoint and restore it under the same kitten name.
 
 ## Connect to Orla
 
@@ -130,11 +130,11 @@ Reconnect with the session ID from the list.
 orlactl kitten attach research SESSION_ID
 ```
 
-## Use the Kittens API
+## Migrate an existing Sprites application to Kittens
 
-You can call Orla from any language. Use HTTP to create, list, or delete kittens and to save or restore filesystem checkpoints. To execute a command or reattach to a terminal, connect to the exec endpoint over WebSocket using the Sprites message format.
+Start by checking which Sprites operations your application uses. In Orla you can create, list, inspect, and delete kittens over HTTP. You can also create, list, and restore filesystem checkpoints. Applications that rely on Fly’s filesystem API, services, or TCP proxy need changes before migration. [Sprites API reference](https://docs.fly.io/sprites/api)
 
-List your kittens from your local terminal with the same endpoint and token you use for `orlactl`.
+In your application’s Sprites client configuration, replace the Fly base URL with the value of `ORLA_ADDR`. Supply `ORLA_KITTEN_TOKEN` as the bearer token. Keep the `/v1/sprites` request paths. To check the connection, list the kittens on your Orla deployment.
 
 ```bash
 curl --fail --show-error --silent \
@@ -142,20 +142,13 @@ curl --fail --show-error --silent \
   "$ORLA_ADDR/v1/sprites"
 ```
 
-### Go example
+Create a fresh kitten on Orla. Deploy your agent code and dependencies there and copy over any application data you need. Start a new session and take a new checkpoint on Orla. Existing Fly sessions and checkpoint IDs belong to the original deployment.
 
-Create a kitten and run Python with the official Sprites Go SDK. We test these operations against `github.com/superfly/sprites-go` v0.2.2.
+Run a representative command through your application before switching traffic. For execution and terminal reattachment, use the direct WebSocket endpoints. Use a terminal session if your command needs input. Foreground commands return line-oriented text. For the message format, see Fly’s [command execution protocol](https://docs.fly.io/sprites/api/websockets/execute-command) and [session attachment protocol](https://docs.fly.io/sprites/api/websockets/attach-to-exec-session).
 
-```go
-client := sprites.New(os.Getenv("ORLA_KITTEN_TOKEN"), sprites.WithBaseURL(os.Getenv("ORLA_ADDR")))
-kitten, err := client.CreateSprite(ctx, "research", nil)
-if err != nil {
-    return err
-}
-return kitten.CommandContext(ctx, "python", "--version").Run()
-```
+We test execution, terminal reattachment, and checkpoint restore with Fly’s Sprites Go SDK v0.2.2. If you use another client, exercise the same operations your application uses against a test kitten.
 
-For interactive input, use a terminal session. Foreground commands return text one line at a time. Use checkpoints to preserve files. To keep a live process, disconnect from its terminal and attach again later.
+## Clean up
 
 Delete the kitten and its checkpoints when you finish.
 
