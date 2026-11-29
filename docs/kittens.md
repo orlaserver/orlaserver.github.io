@@ -134,7 +134,7 @@ orlactl kitten attach research SESSION_ID
 
 ## Migrate an existing Sprites application to Kittens
 
-Start by checking which Sprites operations your application uses. In Orla you can create, list, inspect, and delete kittens over HTTP. You can also create, list, and restore filesystem checkpoints. Applications that rely on Fly’s filesystem API, services, or TCP proxy need changes before migration. [Sprites API reference](https://docs.fly.io/sprites/api)
+Check which [Sprites API](https://docs.fly.io/sprites/api) endpoints your application calls. With Orla you can create, list, inspect, and delete kittens over HTTP. You can also create, list, and restore filesystem checkpoints. If you use Fly’s filesystem endpoints, services, or TCP proxy, you’ll need to adapt those parts of your application before migrating.
 
 In your application’s Sprites client configuration, replace the Fly base URL with the value of `ORLA_ADDR`. Supply `ORLA_KITTEN_TOKEN` as the bearer token. Keep the `/v1/sprites` request paths. To check the connection, list the kittens on your Orla deployment.
 
