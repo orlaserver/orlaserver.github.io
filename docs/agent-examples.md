@@ -170,3 +170,87 @@ codex --profile orla
 
 See the [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
 and the [Orla inference reference](https://github.com/harvard-cns/orla/blob/main/docs/proxy.md#inference-formats).
+
+## OpenCode
+
+Use OpenCode 2 and the local backend from the [quickstart](quickstart.md).
+Map the `opencode` stage to `local-qwen`.
+
+```bash
+orlactl stage map opencode local-qwen
+```
+
+Add this provider to your project's `opencode.json`. Set `baseURL` to
+Orla and send `X-Orla-Stage` on each model call. Use `orla` as the
+placeholder key for a local daemon.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "orla": {
+      "name": "Orla",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8081/v1",
+        "apiKey": "orla"
+      },
+      "headers": {
+        "X-Orla-Stage": "opencode"
+      },
+      "models": {
+        "local": { "name": "Orla local backend" }
+      }
+    }
+  }
+}
+```
+
+Send one prompt through Orla. Use `--model` to select the provider and
+model entry you just configured.
+
+```bash
+opencode run --model orla/local "Explain what a unit test is in one sentence."
+```
+
+See [OpenCode provider configuration](https://opencode.ai/docs/providers/).
+
+## Pi
+
+Map the `pi` stage to the local backend from the [quickstart](quickstart.md).
+
+```bash
+orlactl stage map pi local-qwen
+```
+
+Add the `orla` provider to `~/.pi/agent/models.json`. Use the Chat
+Completions API and send the stage header with each request. For a local
+daemon, use the placeholder key shown here.
+
+```json
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "orla": {
+      "baseUrl": "http://127.0.0.1:8081/v1",
+      "api": "openai-completions",
+      "apiKey": "orla",
+      "headers": {
+        "X-Orla-Stage": "pi"
+      },
+      "models": [
+        { "id": "local" }
+      ]
+    }
+  }
+}
+```
+
+Send a prompt with `--print` to get one response in your terminal.
+Use `--model` to select the Orla entry.
+
+```bash
+pi --model orla/local --print "Explain what a unit test is in one sentence."
+```
+
+See [Pi model configuration](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models-configuration.md).
