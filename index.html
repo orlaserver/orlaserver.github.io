@@ -40,7 +40,6 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="/docs/github-star.css">
   <style>
     /* Tokens aligned with dagger.io (warm bg, navy text, Inter + display heading) */
     :root {
@@ -260,6 +259,64 @@
 
     .navbar__end .github-star-badge {
       flex-shrink: 0;
+    }
+
+    .star-hint {
+      position: fixed;
+      z-index: 110;
+      margin: 0;
+      padding: 14px 28px;
+      font-family: var(--font-heading);
+      font-size: clamp(16px, 1.45vw, 19px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--color-dark);
+      white-space: nowrap;
+      line-height: 1.2;
+      pointer-events: none;
+      visibility: hidden;
+      opacity: 0;
+      border-radius: 999px;
+      border: 1px solid rgba(19, 18, 38, 0.14);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 6px 28px rgba(19, 18, 38, 0.12), 0 2px 8px rgba(19, 18, 38, 0.06), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      transform: translateX(-50%) translateY(6px) scale(0.98);
+      transition: opacity 0.22s ease, visibility 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .star-hint::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -7px;
+      width: 14px;
+      height: 14px;
+      margin-left: -7px;
+      background: rgba(255, 255, 255, 0.96);
+      border-left: 1px solid rgba(19, 18, 38, 0.14);
+      border-top: 1px solid rgba(19, 18, 38, 0.14);
+      transform: rotate(45deg);
+      box-shadow: -2px -2px 4px rgba(19, 18, 38, 0.04);
+    }
+
+    .star-hint.star-hint--show {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+      box-shadow: 0 8px 32px rgba(19, 18, 38, 0.14), 0 2px 10px rgba(19, 18, 38, 0.08), 0 0 0 1px rgba(255, 200, 100, 0.25), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .star-hint {
+        transition: opacity 0.15s ease, visibility 0.15s ease;
+        transform: translateX(-50%);
+      }
+
+      .star-hint.star-hint--show {
+        transform: translateX(-50%);
+      }
     }
 
     .navbar__brand {
@@ -1920,13 +1977,12 @@
               <a href="#team">Team</a>
             </nav>
             <div class="navbar__end">
-              <a class="github-star-badge" href="https://github.com/harvard-cns/orla"
-                target="_blank" rel="noopener noreferrer" aria-label="Star us on GitHub">
+              <a id="github-star-badge" class="github-star-badge" href="https://github.com/harvard-cns/orla"
+                target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub — harvard-cns/orla">
                 <span class="github-star-badge__frame">
                   <img src="https://img.shields.io/github/stars/harvard-cns/orla?style=social"
                     alt="GitHub stars for harvard-cns/orla" height="30" decoding="async" />
                 </span>
-                <span class="github-star-badge__cta" aria-hidden="true">Star us on GitHub</span>
               </a>
             </div>
           </div>
@@ -1934,6 +1990,8 @@
       </div>
     </div>
   </header>
+
+  <p id="star-hint-label" class="star-hint" aria-hidden="true">Star on GitHub</p>
 
   <main>
     <section class="hero">
@@ -2332,6 +2390,130 @@
     })();
   </script>
 
+
+  <script>
+    (function () {
+      var mqMobile = window.matchMedia('(max-width: 767px)');
+
+      function isMobileNav() {
+        return mqMobile.matches;
+      }
+
+      function shouldSkipStarHint() {
+        return isMobileNav();
+      }
+
+      var badge = document.getElementById('github-star-badge');
+      var label = document.getElementById('star-hint-label');
+      var header = document.querySelector('header.navbar');
+      if (!badge || !label) return;
+
+      var raf = null;
+      var hintActive = false;
+      var introActive = !isMobileNav();
+      var placeRetryCount = 0;
+
+      function shouldShowHint() {
+        return hintActive || introActive;
+      }
+
+      function setHintActive(on) {
+        hintActive = on;
+        if (!on) {
+          placeRetryCount = 0;
+          if (!introActive) label.classList.remove('star-hint--show');
+          return;
+        }
+        if (shouldSkipStarHint()) {
+          label.classList.remove('star-hint--show');
+          return;
+        }
+        placeLabel();
+        schedulePlace();
+      }
+
+      function placeLabel() {
+        if (shouldSkipStarHint()) {
+          label.classList.remove('star-hint--show');
+          return;
+        }
+        var r = badge.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) {
+          if (shouldShowHint() && placeRetryCount < 90) {
+            placeRetryCount++;
+            schedulePlace();
+          }
+          return;
+        }
+        placeRetryCount = 0;
+        var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+        var underBadge = r.bottom + 10;
+        var topPx = Math.max(underBadge, headerBottom + 8) + 14;
+        label.style.left = r.left + r.width / 2 + 'px';
+        label.style.top = topPx + 'px';
+        if (shouldShowHint()) {
+          label.classList.add('star-hint--show');
+        } else {
+          label.classList.remove('star-hint--show');
+        }
+      }
+
+      function schedulePlace() {
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () {
+          raf = null;
+          placeLabel();
+        });
+      }
+
+      badge.addEventListener('mouseenter', function () {
+        setHintActive(true);
+      });
+      badge.addEventListener('mouseleave', function () {
+        setHintActive(false);
+      });
+      badge.addEventListener('focus', function () {
+        setHintActive(true);
+      });
+      badge.addEventListener('blur', function () {
+        setHintActive(false);
+      });
+
+      window.addEventListener('resize', schedulePlace, { passive: true });
+      window.addEventListener('scroll', schedulePlace, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(schedulePlace);
+      }
+      var img = badge.querySelector('img');
+      if (img && !img.complete) {
+        img.addEventListener('load', schedulePlace, { passive: true });
+      }
+
+      schedulePlace();
+
+      var introTimer = null;
+      if (introActive) {
+        introTimer = window.setTimeout(function () {
+          introTimer = null;
+          introActive = false;
+          if (!hintActive) label.classList.remove('star-hint--show');
+        }, 5000);
+      }
+
+      mqMobile.addEventListener('change', function () {
+        if (isMobileNav()) {
+          if (introTimer) {
+            clearTimeout(introTimer);
+            introTimer = null;
+          }
+          introActive = false;
+          hintActive = false;
+          label.classList.remove('star-hint--show');
+        }
+        schedulePlace();
+      });
+    })();
+  </script>
 
   <script>
     (function () {
