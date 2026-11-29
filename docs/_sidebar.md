@@ -1,5 +1,6 @@
 * **Getting started**
   * [Quickstart](quickstart.md)
+  * [Kittens](kittens.md)
   * [Agent examples](agent-examples.md)
 * **Operations**
   * [Stage capture](capturing-io.md)
