@@ -69,7 +69,6 @@
     }
 
     html {
-      scroll-behavior: smooth;
       background: var(--color-bg);
     }
 
@@ -1261,14 +1260,6 @@
 
   <div id="app"></div>
   <script>
-    const docsHeader = document.querySelector('.navbar');
-    const updateHeaderHeight = () => {
-      const height = docsHeader.getBoundingClientRect().height;
-      document.documentElement.style.setProperty('--docs-header-h', height + 'px');
-    };
-    updateHeaderHeight();
-    new ResizeObserver(updateHeaderHeight).observe(docsHeader);
-
     window.$docsify = {
       name: 'Orla',
       nameLink: '/',
@@ -1353,6 +1344,15 @@
         }
       ]
     };
+
+    const docsHeader = document.querySelector('.navbar');
+    const updateHeaderHeight = () => {
+      const height = docsHeader.getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--docs-header-h', height + 'px');
+      window.$docsify.topMargin = height + 16;
+    };
+    updateHeaderHeight();
+    new ResizeObserver(updateHeaderHeight).observe(docsHeader);
   </script>
   <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
   <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
