@@ -1,0 +1,69 @@
+.github-star-badge {
+  position: relative;
+}
+
+.github-star-badge__cta {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  z-index: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(19, 18, 38, 0.1);
+  color: var(--color-dark);
+  font: 600 14px/1.3 var(--font-heading);
+  white-space: nowrap;
+  animation: star-callout-preview 5s step-end both;
+}
+
+.github-star-badge__cta::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: 26px;
+  width: 8px;
+  height: 8px;
+  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.github-star-badge__cta::after {
+  content: "";
+  position: absolute;
+  inset: -11px 0 auto;
+  height: 11px;
+}
+
+@keyframes star-callout-preview {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+.github-star-badge:is(:hover, :focus-visible) .github-star-badge__cta {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+@media (max-width: 767px) {
+  .github-star-badge {
+    gap: 10px;
+  }
+
+  .github-star-badge__cta {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    animation: none;
+  }
+
+  .github-star-badge__cta::before,
+  .github-star-badge__cta::after {
+    content: none;
+  }
+}
