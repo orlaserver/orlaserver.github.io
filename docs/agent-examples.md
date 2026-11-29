@@ -1,5 +1,11 @@
 # Agent examples
 
+## Managed agents in Kittens
+
+Use a named kitten when you want to run an agent on an Orla worker. In the example, you launch a Python agent from your terminal and read its saved result after it exits. You can then run the catalog tool loop in the same kitten through the `catalog` stage. [Run the repository example](https://github.com/harvard-cns/orla/tree/main/examples/kittens).
+
+## Configure inference for the framework examples
+
 Use Orla for the model calls inside an agent. In the Python examples, you
 set `X-Orla-Stage` to `catalog` on every model call. You also send a run ID
 to group the calls from the tool loop. For the Python examples, install

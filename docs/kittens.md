@@ -24,6 +24,8 @@ orlactl kitten create research
 
 ## Run a Python agent
 
+To run this example from a checkout, follow the [managed agent example in the Orla repository](https://github.com/harvard-cns/orla/tree/main/examples/kittens).
+
 Open a shell in the kitten with `-t` to get an interactive terminal. Use this shell for the rest of the Python example.
 
 ```bash
