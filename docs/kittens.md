@@ -1,6 +1,6 @@
 # Run an agent in a kitten
 
-Use a kitten to install an agent harness, run it, and keep its files between commands. You can also checkpoint the filesystem and start another kitten from the checkpoint.
+Orla Kittens is an open-source, self-hosted alternative to Fly.io’s Sprites for running agents in persistent sandboxes. You can disconnect from a running agent and reattach to the same process later. To roll back file changes, save a filesystem checkpoint and restore it under the same kitten name.
 
 ## Connect to Orla
 
