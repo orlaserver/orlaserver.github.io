@@ -1315,71 +1315,58 @@
 
     @media (max-width: 900px) {
       .hero__architecture {
-        max-width: 360px;
-      }
-
-      .hero__architecture img {
-        max-width: 316px;
+        max-width: 408px;
       }
     }
 
     .integrations {
-      padding: clamp(32px, 5vh, 48px) 0;
+      padding: clamp(36px, 6vh, 60px) 0;
       background: #fff;
       border-top: 1px solid var(--color-border);
     }
 
-    .integrations__inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(16px, 2.5vw, 24px);
-    }
-
-    .integrations__groups {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr 1fr;
-      gap: 20px;
-      width: 100%;
-    }
-
     .integrations__label {
-      margin: 0;
+      margin: 0 0 16px;
       font-family: var(--font-heading);
-      font-size: clamp(12px, 1.1vw, 13px);
+      font-size: 1.5rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(19, 18, 38, 0.68);
+      letter-spacing: -0.025em;
+    }
+
+    .integrations__group {
+      display: grid;
+      grid-template-columns: 10rem minmax(0, 1fr);
+      align-items: center;
+      gap: 16px 24px;
+      padding: 18px 0;
+      border-top: 1px solid var(--color-border);
     }
 
     .integrations__group h3 {
-      margin: 0 0 12px;
-      font-size: 13px;
+      margin: 0;
+      font-size: 0.875rem;
       font-weight: 600;
-      text-align: center;
       color: rgba(19, 18, 38, 0.73);
     }
 
     .integrations__list {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px 16px;
+      gap: 12px 16px;
       margin: 0;
       padding: 0;
       list-style: none;
       font-family: var(--font-heading);
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 600;
-      text-align: center;
     }
 
     .integrations__list li {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
+      min-height: 32px;
     }
 
     .integrations__icon,
@@ -1390,6 +1377,7 @@
     .integrations__icon {
       width: 28px;
       height: 28px;
+      flex: 0 0 auto;
     }
 
     .integrations__wordmark {
@@ -1397,25 +1385,29 @@
       height: 26px;
     }
 
-    .integrations__wordmark--deepagents {
-      width: 120px;
+    .integrations__wordmark--opencode {
+      width: 117px;
+      height: 21px;
     }
 
-    .integrations__list--harnesses {
-      display: grid;
-      grid-template-columns: repeat(2, max-content);
-      justify-items: start;
+    @media (max-width: 800px) {
+      .integrations__group {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
-    .integrations__opencode img {
-      display: block;
-      height: 20px;
-      width: auto;
-    }
+    @media (max-width: 600px) {
+      .integrations__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
 
-    @media (max-width: 900px) {
-      .integrations__groups {
-        grid-template-columns: 1fr;
+      .integrations__list--engines {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 8px;
+      }
+
+      .integrations__wordmark {
+        max-width: 100%;
       }
     }
 
@@ -1965,9 +1957,9 @@
         <div class="container hero__diagram-band">
           <figure class="hero__architecture">
             <picture>
-              <source media="(max-width: 900px)" srcset="docs/orla-architecture-mobile.png" width="316" height="214">
-              <img src="docs/orla-architecture-desktop.png" width="1040" height="281"
-                alt="Send stage-tagged calls from an agent harness through Orla to model or tool backends. As a platform engineer or optimizer, read cost, latency, and feedback from Orla. Update stage mappings and scheduling policies in Orla.">
+              <source media="(max-width: 900px)" srcset="docs/orla-architecture-mobile.png" width="378" height="248">
+              <img src="docs/orla-architecture-desktop.png" width="985" height="352"
+                alt="Send stage-tagged requests from an agent harness through Orla to backends. Use run records to monitor cost and latency. Update backend assignments and scheduling policies yourself or through an optimizer.">
             </picture>
           </figure>
         </div>
@@ -2000,34 +1992,31 @@
     </section>
 
     <section class="integrations" aria-labelledby="integrations-heading">
-      <div class="container integrations__inner">
+      <div class="container">
         <h2 id="integrations-heading" class="integrations__label">Works with</h2>
-        <div class="integrations__groups">
-          <div class="integrations__group">
-            <h3>Inference engines</h3>
-            <ul class="integrations__list">
-              <li><img class="integrations__wordmark" src="docs/logo_sglang.png" alt="SGLang" /></li>
-              <li><img class="integrations__wordmark" src="docs/logo_vllm.png" alt="vLLM" /></li>
-              <li><img class="integrations__wordmark" src="docs/logo_ollama.png" alt="Ollama" /></li>
-            </ul>
-          </div>
-          <div class="integrations__group">
-            <h3>Agent frameworks</h3>
-            <ul class="integrations__list">
-              <li><img class="integrations__icon" src="docs/logo_pydantic.png" alt="" /> Pydantic Deep Agents</li>
-              <li><img class="integrations__wordmark integrations__wordmark--deepagents" src="docs/logo_deepagents.svg" alt="Deep Agents" /> by LangChain</li>
-              <li><img class="integrations__icon" src="docs/logo_langgraph.png" alt="" /> LangGraph</li>
-            </ul>
-          </div>
-          <div class="integrations__group">
-            <h3>Harnesses</h3>
-            <ul class="integrations__list integrations__list--harnesses">
-              <li><img class="integrations__icon" src="docs/logo_claude.png" alt="" /> Claude Code</li>
-              <li><img class="integrations__icon" src="docs/logo_codex.png" alt="" /> Codex</li>
-              <li><a class="integrations__opencode" href="https://opencode.ai/"><img src="docs/logo_opencode.svg" alt="Works with OpenCode" /></a></li>
-              <li><img class="integrations__icon" src="docs/logo_pi.svg" alt="" /> Pi</li>
-            </ul>
-          </div>
+        <div class="integrations__group">
+          <h3>Inference engines</h3>
+          <ul class="integrations__list integrations__list--engines">
+            <li><img class="integrations__wordmark" src="docs/logo_sglang.png" alt="SGLang" /></li>
+            <li><img class="integrations__wordmark" src="docs/logo_vllm.png" alt="vLLM" /></li>
+            <li><img class="integrations__wordmark" src="docs/logo_ollama.png" alt="Ollama" /></li>
+          </ul>
+        </div>
+        <div class="integrations__group">
+          <h3>Agent frameworks</h3>
+          <ul class="integrations__list">
+            <li><img class="integrations__icon" src="docs/logo_pydantic.png" alt="" /> Pydantic Deep Agents</li>
+            <li><img class="integrations__icon" src="docs/logo_langgraph.png" alt="" /> LangGraph</li>
+          </ul>
+        </div>
+        <div class="integrations__group">
+          <h3>Harnesses</h3>
+          <ul class="integrations__list">
+            <li><img class="integrations__icon" src="docs/logo_claude.png" alt="" /> Claude Code</li>
+            <li><img class="integrations__icon" src="docs/logo_codex.png" alt="" /> Codex</li>
+            <li><a href="https://opencode.ai/"><img class="integrations__wordmark integrations__wordmark--opencode" src="docs/logo_opencode.svg" alt="OpenCode" /></a></li>
+            <li><img class="integrations__icon" src="docs/logo_pi.svg" alt="" /> Pi</li>
+          </ul>
         </div>
       </div>
     </section>
