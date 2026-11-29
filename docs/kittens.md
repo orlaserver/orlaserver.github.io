@@ -1,6 +1,6 @@
 # Run an agent in a kitten
 
-Orla Kittens is an open-source, self-hosted alternative to [Fly.io’s Sprites](https://sprites.dev/) for running agents in persistent sandboxes. You can disconnect from a running agent and reattach to the same process later. To roll back file changes, save a filesystem checkpoint and restore it under the same kitten name.
+Orla Kittens is an open-source, self-hosted alternative to [Fly.io’s Sprites](https://fly.io/sprites/) for running agents in persistent sandboxes. You can disconnect from a running agent and reattach to the same process later. To roll back file changes, save a filesystem checkpoint and restore it under the same kitten name.
 
 ## Connect to Orla
 
