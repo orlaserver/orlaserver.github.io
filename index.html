@@ -1276,12 +1276,12 @@
     /* ── Hero architecture diagram ── */
     .hero__arch {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.4fr) auto minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.8fr) auto minmax(0, 1fr);
       align-items: center;
       gap: 0;
       width: 100%;
       max-width: 960px;
-      margin-inline: auto;
+      margin: 0 auto;
       padding: clamp(20px, 3vw, 32px);
       border-radius: 16px;
       border: 1px solid var(--color-border);
@@ -1298,7 +1298,7 @@
     .hero__arch-pill {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
       padding: 10px 16px;
       border-radius: 10px;
       border: 1px solid var(--color-border);
@@ -1308,38 +1308,17 @@
       font-weight: 600;
       letter-spacing: -0.01em;
       color: var(--color-dark);
-    }
-
-    .hero__arch-pill svg {
-      width: 18px;
-      height: 18px;
-      opacity: 0.55;
-      flex-shrink: 0;
-    }
-
-    .hero__arch-pill img {
-      height: 24px;
-      width: auto;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    /* Engine pills (logo-only, no text): size by width so all pills match */
-    .hero__arch-pill--engine {
-      justify-content: center;
-    }
-
-    .hero__arch-pill--engine img {
-      height: auto;
-      width: 80px;
+      text-align: center;
     }
 
     .hero__arch-center {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
-      padding: 28px 28px;
+      justify-content: center;
+      align-self: stretch;
+      gap: 12px;
+      padding: 24px;
       border-radius: 14px;
       background: var(--color-dark);
       box-shadow: 0 8px 24px rgba(19, 18, 38, 0.15);
@@ -1362,25 +1341,13 @@
       flex-direction: column;
       gap: 6px;
       margin: 0;
-      padding: 0;
-      list-style: none;
+      padding-left: 1rem;
     }
 
     .hero__arch-center-list li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
       font-size: clamp(12px, 1.1vw, 14px);
-      color: rgba(255, 255, 255, 0.7);
+      color: rgba(255, 255, 255, 0.8);
       line-height: 1.45;
-      white-space: nowrap;
-    }
-
-    .hero__arch-center-list li img {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-      flex-shrink: 0;
     }
 
     .hero__arch-arrow {
@@ -1388,7 +1355,7 @@
       align-items: center;
       justify-content: center;
       padding: 0 clamp(6px, 1vw, 14px);
-      color: rgba(19, 18, 38, 0.2);
+      color: rgba(19, 18, 38, 0.5);
       flex-shrink: 0;
     }
 
@@ -1404,15 +1371,50 @@
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: rgba(19, 18, 38, 0.35);
+      color: rgba(19, 18, 38, 0.65);
       text-align: center;
       padding-bottom: 4px;
+    }
+
+    .hero__arch-operations {
+      grid-column: 3;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 25px;
+    }
+
+    .hero__arch-operation {
+      position: relative;
+      padding: 10px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.4;
+      text-align: center;
+      color: rgba(19, 18, 38, 0.75);
+    }
+
+    .hero__arch-operation p {
+      margin: 0;
+    }
+
+    .hero__arch-operation .hero__arch-operation-title {
+      margin-bottom: 4px;
+      font-weight: 700;
+      color: var(--color-dark);
+    }
+
+    .hero__arch-operation-arrow {
+      position: absolute;
+      top: -24px;
+      inset-inline: 0;
+      font-size: 17px;
     }
 
     @media (max-width: 720px) {
       .hero__arch {
         grid-template-columns: 1fr;
-        grid-template-rows: auto auto auto auto auto;
         gap: 0;
         padding: clamp(16px, 3vw, 24px);
       }
@@ -1432,9 +1434,19 @@
       .hero__arch-col-label {
         width: 100%;
       }
+
+      .hero__arch-operations {
+        grid-column: 1;
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid var(--color-border);
+      }
+
+      .hero__arch-operation-arrow {
+        display: none;
+      }
     }
 
-    /* ── Integrations / compatible-with logo strip ── */
     .integrations {
       padding: clamp(32px, 5vh, 48px) 0;
       background: #fff;
@@ -1455,46 +1467,22 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(19, 18, 38, 0.38);
+      color: rgba(19, 18, 38, 0.68);
     }
 
-    .integrations__logos {
+    .integrations__list {
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: clamp(24px, 4vw, 48px);
+      gap: 12px clamp(24px, 4vw, 48px);
       margin: 0;
       padding: 0;
       list-style: none;
-    }
-
-    .integrations__logos li {
-      display: flex;
-      align-items: center;
-      opacity: 0.55;
-      transition: opacity 0.15s ease;
-    }
-
-    .integrations__logos li:hover {
-      opacity: 0.85;
-    }
-
-    .integrations__logos li img {
-      width: clamp(80px, 10vw, 120px);
-      height: auto;
-      max-height: 48px;
-      object-fit: contain;
-    }
-
-    .integrations__logos li img.logo--lg {
-      width: clamp(120px, 14vw, 170px);
-      max-height: 64px;
-    }
-
-    .features__card-title a {
-      color: inherit;
-      text-underline-offset: 0.2em;
+      font-family: var(--font-heading);
+      font-size: clamp(15px, 1.6vw, 19px);
+      font-weight: 600;
+      text-align: center;
     }
 
     /* ── Why Orla section ── */
@@ -2035,80 +2023,51 @@
           </div>
         </div>
         <div class="container hero__diagram-band">
-          <div class="hero__arch">
-            <!-- Left: You define -->
+          <figure class="hero__arch" aria-label="Agent calls, execution policies, and monitoring in Orla">
             <div class="hero__arch-col">
-              <p class="hero__arch-col-label">You define</p>
-              <div class="hero__arch-pill">
-                <img src="docs/logo_langgraph.png" alt="LangGraph" />
-                Your Agents
-              </div>
-              <div class="hero__arch-pill">
-                <img src="docs/logo_qwen.png" alt="Qwen" />
-                <img src="docs/logo_claude.png" alt="Claude" />
-                Your Models
-              </div>
-              <div class="hero__arch-pill">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
-                  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
-                  <line x1="6" x2="6.01" y1="6" y2="6" />
-                  <line x1="6" x2="6.01" y1="18" y2="18" />
-                </svg>
-                Your Providers
-              </div>
+              <p class="hero__arch-col-label">Agent</p>
+              <div class="hero__arch-pill">Model and tool calls</div>
+              <div class="hero__arch-pill">Stage name and run ID</div>
             </div>
-
-            <!-- Arrow -->
             <div class="hero__arch-arrow" aria-hidden="true">
               <svg viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M4 12h28m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                   stroke-linejoin="round" />
               </svg>
             </div>
-
-            <!-- Center: Orla -->
             <div class="hero__arch-center">
-              <p class="hero__arch-center-title">Orla's Runtime</p>
+              <p class="hero__arch-center-title">Orla execution layer</p>
               <ul class="hero__arch-center-list">
-                <li>
-                  <img src="docs/icon_cash.png" alt="" />
-                  Execution policies
-                </li>
-                <li>
-                  <img src="docs/icon_accuracy.png" alt="" />
-                  Cost and latency
-                </li>
-                <li>
-                  <img src="docs/icon_adaptability.png" alt="" />
-                  Run records
-                </li>
+                <li>Backend selection</li>
+                <li>Request scheduling</li>
+                <li>Completion records</li>
               </ul>
             </div>
-
-            <!-- Arrow -->
             <div class="hero__arch-arrow" aria-hidden="true">
               <svg viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M4 12h28m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                   stroke-linejoin="round" />
               </svg>
             </div>
-
-            <!-- Right: Engines -->
             <div class="hero__arch-col">
-              <p class="hero__arch-col-label">LLM Inference Engines</p>
-              <div class="hero__arch-pill hero__arch-pill--engine">
-                <img src="docs/logo_sglang.png" alt="SGLang" />
+              <p class="hero__arch-col-label">Backends</p>
+              <div class="hero__arch-pill">Hosted model APIs</div>
+              <div class="hero__arch-pill">Local model servers</div>
+              <div class="hero__arch-pill">Tool endpoints</div>
+            </div>
+            <div class="hero__arch-operations">
+              <div class="hero__arch-operation">
+                <span class="hero__arch-operation-arrow" aria-hidden="true">&darr;</span>
+                <p class="hero__arch-operation-title">Monitor</p>
+                <p>Read latency, cost, and feedback from Orla.</p>
               </div>
-              <div class="hero__arch-pill hero__arch-pill--engine">
-                <img src="docs/logo_vllm.png" alt="vLLM" />
-              </div>
-              <div class="hero__arch-pill hero__arch-pill--engine">
-                <img src="docs/logo_ollama.png" alt="Ollama" />
+              <div class="hero__arch-operation">
+                <span class="hero__arch-operation-arrow" aria-hidden="true">&varr;</span>
+                <p class="hero__arch-operation-title">Platform engineer or optimizer</p>
+                <p>Use run records to update stage mappings and scheduling policies.</p>
               </div>
             </div>
-          </div>
+          </figure>
         </div>
       </div>
     </section>
@@ -2138,40 +2097,14 @@
       </div>
     </section>
 
-    <section class="integrations">
+    <section class="integrations" aria-labelledby="integrations-heading">
       <div class="container integrations__inner">
-        <p class="integrations__label">Works with</p>
-        <ul class="integrations__logos">
-          <li><img src="docs/logo_langgraph.png" alt="LangGraph" class="logo--lg" /></li>
-          <li><img src="docs/logo_sglang.png" alt="SGLang" /></li>
-          <li><img src="docs/logo_vllm.png" alt="vLLM" /></li>
-          <li><img src="docs/logo_ollama.png" alt="Ollama" /></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="features" id="examples" aria-labelledby="examples-heading">
-      <div class="container features__inner">
-        <div class="features__intro reveal">
-          <h2 id="examples-heading" class="features__title">Agent examples</h2>
-        </div>
-        <ul class="features__grid reveal">
-          <li class="features__card">
-            <h3 class="features__card-title"><a href="/docs/#/agent-examples?id=pydantic-deep-agents">Pydantic Deep Agents</a></h3>
-            <p class="features__card-text">Run a tool loop and inspect the calls under one run ID.</p>
-          </li>
-          <li class="features__card">
-            <h3 class="features__card-title"><a href="/docs/#/agent-examples?id=langchain-deep-agents">LangChain Deep Agents</a></h3>
-            <p class="features__card-text">Connect the catalog tool example to an Orla stage.</p>
-          </li>
-          <li class="features__card">
-            <h3 class="features__card-title"><a href="/docs/#/agent-examples?id=claude-code">Claude Code</a></h3>
-            <p class="features__card-text">Connect Claude Code through the Anthropic Messages API.</p>
-          </li>
-          <li class="features__card">
-            <h3 class="features__card-title"><a href="/docs/#/agent-examples?id=codex">Codex</a></h3>
-            <p class="features__card-text">Connect Codex through the OpenAI Responses API.</p>
-          </li>
+        <h2 id="integrations-heading" class="integrations__label">Works with</h2>
+        <ul class="integrations__list">
+          <li>Pydantic Deep Agents</li>
+          <li>LangChain Deep Agents</li>
+          <li>Claude Code</li>
+          <li>Codex</li>
         </ul>
       </div>
     </section>
