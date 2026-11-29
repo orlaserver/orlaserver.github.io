@@ -2,9 +2,9 @@
 
 Orla Kittens is an open-source, self-hosted alternative to [Fly.io’s Sprites](https://fly.io/sprites/) for running agents in persistent sandboxes. You can disconnect from a running agent and reattach to the same process later. To roll back file changes, save a filesystem checkpoint and restore it under the same kitten name.
 
-![Olive saves its disk state to persistent storage. A replacement worker restores that state under the name olive.](kitten-checkpoint.png)
+![Three worker slots before and after restore. Luna stays in slot 1. Olive moves from slot 3 to slot 2 using its saved disk state. Slot 3 becomes available.](kitten-checkpoint.png)
 
-Olive’s checkpoint contains the state on its disk, including installed packages, work in progress, and any session history the agent has written there. After restoring Olive, restart the agent to pick up that work. The original process ends during restore. To return to the same live process after a disconnect, reattach to its terminal.
+The two rows show the same three slots at different times. In this example, you restore Olive’s disk state on a replacement worker in the available slot. You can then restart the agent under the same kitten name and reuse the original slot for another agent. Luna keeps running throughout. The slot numbers illustrate capacity. You restore by kitten name and checkpoint ID.
 
 ## Connect to Orla
 
