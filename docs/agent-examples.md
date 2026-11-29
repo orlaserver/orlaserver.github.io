@@ -7,13 +7,13 @@ Run a Python agent on an Orla worker and retrieve its result after the process e
 From your local terminal, create a kitten for this run.
 
 ```bash
-orlactl kitten create status-demo
+orlactl kitten create olive
 ```
 
 Install Pydantic AI on the worker.
 
 ```bash
-orlactl kitten exec status-demo -- python -m pip install pydantic-ai-slim
+orlactl kitten exec olive -- python -m pip install pydantic-ai-slim
 ```
 
 Save the following Python code as `agent.py` on your local machine.
@@ -33,19 +33,19 @@ print(result.output)
 From the directory containing `agent.py`, run the script on the worker. Your local shell reads the script and passes its source to Python inside the kitten. Expect `kitten online`.
 
 ```bash
-orlactl kitten exec status-demo -- python -c "$(cat agent.py)"
+orlactl kitten exec olive -- python -c "$(cat agent.py)"
 ```
 
 Read the saved result in a second call. You should see `kitten online` again.
 
 ```bash
-orlactl kitten exec status-demo -- cat /tmp/agent-result
+orlactl kitten exec olive -- cat /tmp/agent-result
 ```
 
 Delete the kitten when you finish.
 
 ```bash
-orlactl kitten rm status-demo
+orlactl kitten rm olive
 ```
 
 To run a model-backed agent in a kitten, follow the [catalog tool loop example](https://github.com/harvard-cns/orla/tree/main/examples/kittens#run-a-tool-loop-through-an-orla-stage).

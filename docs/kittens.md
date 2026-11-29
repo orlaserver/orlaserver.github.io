@@ -2,6 +2,10 @@
 
 Orla Kittens is an open-source, self-hosted alternative to [Fly.io’s Sprites](https://fly.io/sprites/) for running agents in persistent sandboxes. You can disconnect from a running agent and reattach to the same process later. To roll back file changes, save a filesystem checkpoint and restore it under the same kitten name.
 
+![Pool of Kitten Workers. A filesystem checkpoint connects the original olive worker to its replacement.](kitten-checkpoint.png)
+
+Each cat represents a worker running an agent. Suppose you run three kittens named `luna`, `olive`, and `cleo`. You can save Olive’s files and restore them on a replacement worker under the same name. Restart the agent in `olive` to continue from those files. The agents in `luna` and `cleo` keep running.
+
 ## Connect to Orla
 
 Ask your operator for the Orla endpoint and a kitten access token. Set `ORLA_ADDR` to the endpoint and `ORLA_KITTEN_TOKEN` to the token in your shell. Anyone with this token can manage all kittens on the endpoint. Use a separate deployment for each trust boundary.
@@ -16,10 +20,10 @@ Operators need PostgreSQL and an [OpenSandbox worker](https://github.com/alibaba
 
 ## Create a kitten
 
-Create a kitten named research. The default image includes Python 3.12. Use the name in later commands.
+Create a kitten named `olive`. The default image includes Python 3.12. Use the name in later commands.
 
 ```bash
-orlactl kitten create research
+orlactl kitten create olive
 ```
 
 ## Run a Python agent
@@ -29,7 +33,7 @@ To run this example from a checkout, follow the [managed agent example in the Or
 Open a shell in the kitten with `-t` to get an interactive terminal. Use this shell for the rest of the Python example.
 
 ```bash
-orlactl kitten exec -t research -- sh
+orlactl kitten exec -t olive -- sh
 ```
 
 Install Pydantic AI for the example.
@@ -66,14 +70,14 @@ exit
 
 ## Run Claude Code or Codex
 
-Install your chosen CLI inside the `research` kitten. Run the examples from your local terminal after you have saved and run `agent.py`.
+Install your chosen CLI inside the `olive` kitten. Run the examples from your local terminal after you have saved and run `agent.py`.
 
 ### Claude Code
 
 With `ANTHROPIC_API_KEY` exported locally, pass the key into the kitten by name. Use `-p` to ask Claude Code a question and print its answer.
 
 ```bash
-orlactl kitten exec --env ANTHROPIC_API_KEY research -- claude -p \
+orlactl kitten exec --env ANTHROPIC_API_KEY olive -- claude -p \
   'Read agent.py. Which file does it write? Reply with just the absolute path.'
 ```
 
@@ -84,7 +88,7 @@ The expected answer is `/tmp/agent-result`.
 Export your OpenAI API key locally as `CODEX_API_KEY`. Use `codex exec` to run one prompt. The example directory has no Git repository, so include `--skip-git-repo-check`.
 
 ```bash
-orlactl kitten exec --env CODEX_API_KEY research -- codex exec --skip-git-repo-check \
+orlactl kitten exec --env CODEX_API_KEY olive -- codex exec --skip-git-repo-check \
   'Read /tmp/agent-result. Reply with just the text in the file.'
 ```
 
@@ -94,26 +98,22 @@ To send model calls through Orla, use an endpoint reachable from inside the kitt
 
 ## Checkpoint and restore
 
-![orlactl connects through Orla to three kittens named review, research, and build. Only research is checkpointed and restored into a replacement sandbox under its original name.](kitten-checkpoint.png)
-
-For example, suppose you run three agents in separate kittens. You can checkpoint the files in `research` and restore them into a replacement sandbox under the same name. The agents in `review` and `build` keep running. After the restore, start the research agent again from its saved files. Deleting a kitten also deletes its checkpoints.
-
 Request a checkpoint after your agent has saved its session and finished writing files.
 
 ```bash
-snapshot=$(orlactl kitten checkpoint research)
+snapshot=$(orlactl kitten checkpoint olive)
 ```
 
 Restore the saved files under the same kitten name. Restoring replaces the running environment and ends its processes.
 
 ```bash
-orlactl kitten restore research "$snapshot"
+orlactl kitten restore olive "$snapshot"
 ```
 
 Read the saved agent result.
 
 ```bash
-orlactl kitten exec research -- cat /tmp/agent-result
+orlactl kitten exec olive -- cat /tmp/agent-result
 ```
 
 ## Reconnect to a running program
@@ -121,19 +121,19 @@ orlactl kitten exec research -- cat /tmp/agent-result
 Start an interactive shell. You can launch an agent from this shell.
 
 ```bash
-orlactl kitten exec -t research -- sh
+orlactl kitten exec -t olive -- sh
 ```
 
 If your connection drops, list the sessions for this kitten.
 
 ```bash
-orlactl kitten sessions research
+orlactl kitten sessions olive
 ```
 
 Reconnect with the session ID from the list.
 
 ```bash
-orlactl kitten attach research SESSION_ID
+orlactl kitten attach olive SESSION_ID
 ```
 
 ## Migrate an existing Sprites application to Kittens
@@ -159,7 +159,7 @@ We test execution, terminal reattachment, and checkpoint restore with Fly’s Sp
 Delete the kitten and its checkpoints when you finish.
 
 ```bash
-orlactl kitten rm research
+orlactl kitten rm olive
 ```
 
 ## Test a deployment
