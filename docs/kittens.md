@@ -94,9 +94,9 @@ To send model calls through Orla, use an endpoint reachable from inside the kitt
 
 ## Checkpoint and restore
 
-![A kitten named research keeps its name when you save its files and restore them into a replacement sandbox.](kitten-checkpoint.png)
+![orlactl connects through Orla to three kittens named review, research, and build. Only research is checkpointed and restored into a replacement sandbox under its original name.](kitten-checkpoint.png)
 
-Save the files your agent needs before stopping it. When you restore the checkpoint, Orla starts a replacement sandbox under the same kitten name and stops the original. Start your agent again to continue from the files you saved. Deleting a kitten also deletes its checkpoints.
+For example, suppose you run three agents in separate kittens. You can checkpoint the files in `research` and restore them into a replacement sandbox under the same name. The agents in `review` and `build` keep running. After the restore, start the research agent again from its saved files. Deleting a kitten also deletes its checkpoints.
 
 Request a checkpoint after your agent has saved its session and finished writing files.
 
