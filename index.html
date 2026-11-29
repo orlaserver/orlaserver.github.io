@@ -1696,7 +1696,7 @@
             <picture>
               <source media="(max-width: 900px)" srcset="docs/orla-architecture-mobile.png" width="383" height="248">
               <img src="docs/orla-architecture-desktop.png" width="1040" height="352"
-                alt="Send stage-tagged requests from an agent harness through Orla to inference backends. Read per-stage metrics by backend through Orla’s Metrics API. Use those metrics in an optimizer to update execution policies in Orla.">
+                alt="Send stage-tagged requests from an agent harness through Orla to inference backends. For each stage, use the Metrics API to compare latency, cost, and errors by backend. Use those metrics in an optimizer to update execution policies in Orla.">
             </picture>
           </figure>
         </div>
