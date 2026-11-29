@@ -1,8 +1,8 @@
 # Run an agent in a kitten
 
-**Kittens are fungible workers for agents.** You run an agent in a Linux sandbox on your own infrastructure. If you replace the worker, you can restore the agent’s saved disk state and restart it under the same kitten name. Orla Kittens is an open-source alternative to [Fly.io’s Sprites](https://fly.io/sprites/).
+Kittens are fungible workers for agents. You run an agent in a Linux sandbox on your own infrastructure. If you replace the worker, you can restore the agent’s saved disk state and restart it under the same kitten name. Orla Kittens is an open-source alternative to [Fly.io’s Sprites](https://fly.io/sprites/).
 
-**Proposed worker pool.** Four agents share three slots. Luna, Olive, and Cleo run while Hazel waits. To give Hazel a turn, save Olive’s state and stop it. Start Hazel in the same slot using Hazel’s own checkpoint. Luna and Cleo keep running.
+In the proposed worker pool, four agents share three slots. Luna, Olive, and Cleo run while Hazel waits. To give Hazel a turn, save Olive’s state and stop it. Start Hazel in the same slot using Hazel’s own checkpoint. Luna and Cleo keep running.
 
 ![Three occupied slots in both turns. Hazel takes Olive’s place in slot 2, and Olive’s saved state appears under Stored Checkpoints.](kitten-checkpoint.png)
 
