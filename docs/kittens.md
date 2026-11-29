@@ -64,53 +64,29 @@ exit
 
 ## Run Claude Code or Codex
 
-Use the same kitten to work on `agent.py` with either harness. Run the commands below from your local terminal.
-
-Update the Debian package index in the default kitten image.
-
-```bash
-orlactl kitten exec research -- apt-get update
-```
-
-Install npm and Git in the kitten.
-
-```bash
-orlactl kitten exec research -- apt-get install -y npm git
-```
+Install your chosen CLI inside the `research` kitten. Run the examples from your local terminal after you have saved and run `agent.py`.
 
 ### Claude Code
 
-Install Claude Code in the kitten.
+With `ANTHROPIC_API_KEY` exported locally, pass the key into the kitten by name. Use `-p` to ask Claude Code a question and print its answer.
 
 ```bash
-orlactl kitten exec research -- npm install -g @anthropic-ai/claude-code
+orlactl kitten exec --env ANTHROPIC_API_KEY research -- claude -p \
+  'Read agent.py. Which file does it write? Reply with just the absolute path.'
 ```
 
-Launch Claude Code with your locally exported Anthropic API key. Approve use of the key if prompted. Try asking “What does agent.py write to disk?”
-
-```bash
-orlactl kitten exec -t --env ANTHROPIC_API_KEY research -- claude
-```
+The expected answer is `/tmp/agent-result`.
 
 ### Codex
 
-Install Codex in the kitten.
+Export your OpenAI API key locally as `CODEX_API_KEY`. Use `codex exec` to run one prompt. The example directory has no Git repository, so include `--skip-git-repo-check`.
 
 ```bash
-orlactl kitten exec research -- npm install -g @openai/codex
+orlactl kitten exec --env CODEX_API_KEY research -- codex exec --skip-git-repo-check \
+  'Read /tmp/agent-result. Reply with just the text in the file.'
 ```
 
-Start device sign-in. Open the displayed URL in your local browser and enter the code. Use this option in a kitten where you can store your account credentials.
-
-```bash
-orlactl kitten exec -t research -- codex login --device-auth
-```
-
-Launch Codex. Try asking “Explain how I can change the output of agent.py.”
-
-```bash
-orlactl kitten exec -t research -- codex
-```
+The expected answer is `kitten online`.
 
 To send model calls through Orla, use an endpoint reachable from inside the kitten. Follow the stage configuration for your harness in the [agent examples](agent-examples.md).
 
