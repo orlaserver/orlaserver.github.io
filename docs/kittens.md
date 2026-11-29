@@ -4,7 +4,7 @@ Orla Kittens is an open-source, self-hosted alternative to [Fly.io’s Sprites](
 
 **Proposed worker pool.** Four agents share three slots. Luna, Olive, and Cleo run while Hazel waits. To give Hazel a turn, save Olive’s disk state, stop Olive, and restore Hazel in slot 2. Luna and Cleo keep running. Olive waits with its state on disk.
 
-![Three occupied slots in both turns. Hazel takes Olive’s place in slot 2, and Olive joins the frozen agents waiting to run.](kitten-checkpoint.png)
+![Three occupied slots in both turns. Hazel takes Olive’s place in slot 2, and Olive’s saved state appears under Stored Checkpoints.](kitten-checkpoint.png)
 
 Today you can checkpoint and restore a running kitten. Releasing its worker while retaining the checkpoint for later use would require a new lifecycle operation. Deleting the kitten also deletes its checkpoints.
 
