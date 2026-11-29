@@ -14,7 +14,7 @@ go install github.com/harvard-cns/orla/cmd/orlactl@main
 
 Operators need PostgreSQL and an [OpenSandbox worker](https://github.com/alibaba/OpenSandbox/tree/main/server) with PTY and snapshot support. On the Orla server, set `ORLA_KITTEN_TOKEN`, `OPEN_SANDBOX_DOMAIN`, `OPEN_SANDBOX_PROTOCOL`, and the worker credential `OPEN_SANDBOX_API_KEY`. Use HTTPS for remote connections. Keep worker credentials on the server.
 
-## Run a harness
+## Create a kitten
 
 Create a kitten named research. The default image includes Python 3.12. Use the name in later commands.
 
@@ -22,17 +22,26 @@ Create a kitten named research. The default image includes Python 3.12. Use the 
 orlactl kitten create research
 ```
 
-Install Pydantic AI inside the kitten.
+## Run a Python agent
+
+Open a shell in the kitten with `-t` to get an interactive terminal. Run the installation and script commands inside this shell.
 
 ```bash
-orlactl kitten exec research -- python -m pip install pydantic-ai-slim
+orlactl kitten exec -t research -- sh
 ```
 
-Run an agent with the Pydantic AI test model. The example works without an inference account and writes the result to disk.
+Install Pydantic AI for the example.
 
 ```bash
-orlactl kitten exec research -- python -c '
+python -m pip install pydantic-ai-slim
+```
+
+Save the agent as `agent.py`. With the test model you can run it without an inference account.
+
+```bash
+cat > agent.py <<'PYTHON'
 from pathlib import Path
+
 from pydantic_ai import Agent
 from pydantic_ai.models.test import TestModel
 
@@ -40,16 +49,72 @@ agent = Agent(TestModel(custom_output_text="kitten online"))
 result = agent.run_sync("Report status")
 Path("/tmp/agent-result").write_text(result.output)
 print(result.output)
-'
+PYTHON
 ```
 
-For your own agent, install its code and dependencies inside the kitten. Pass its usual launch command to `orlactl kitten exec`. To send inference requests through Orla, configure the harness with an Orla proxy URL reachable from the worker and a stage header.
-
-For example, if your image includes a Python agent at `/app/agent.py`, export its endpoint and credential locally. Pass those variables by name for the invocation.
+Run the script. You should see `kitten online`.
 
 ```bash
-orlactl kitten exec --env OPENAI_BASE_URL --env OPENAI_API_KEY research -- python /app/agent.py
+python agent.py
 ```
+
+Return to your local terminal. You can open the kitten again to edit or rerun the script.
+
+```bash
+exit
+```
+
+## Run Claude Code or Codex
+
+Use the same kitten to work on `agent.py` with either harness. Run the commands below from your local terminal.
+
+Update the Debian package index in the default kitten image.
+
+```bash
+orlactl kitten exec research -- apt-get update
+```
+
+Install npm and Git in the kitten.
+
+```bash
+orlactl kitten exec research -- apt-get install -y npm git
+```
+
+### Claude Code
+
+Install Claude Code in the kitten.
+
+```bash
+orlactl kitten exec research -- npm install -g @anthropic-ai/claude-code
+```
+
+Launch Claude Code with your locally exported Anthropic API key. Approve use of the key if prompted. Try asking “What does agent.py write to disk?”
+
+```bash
+orlactl kitten exec -t --env ANTHROPIC_API_KEY research -- claude
+```
+
+### Codex
+
+Install Codex in the kitten.
+
+```bash
+orlactl kitten exec research -- npm install -g @openai/codex
+```
+
+Start device sign-in. Open the displayed URL in your local browser and enter the code. Use this option in a kitten where you can store your account credentials.
+
+```bash
+orlactl kitten exec -t research -- codex login --device-auth
+```
+
+Launch Codex. Try asking “Explain how I can change the output of agent.py.”
+
+```bash
+orlactl kitten exec -t research -- codex
+```
+
+To send model calls through Orla, use an endpoint reachable from inside the kitten. Follow the stage configuration for your harness in the [agent examples](agent-examples.md).
 
 ## Checkpoint and restore
 
