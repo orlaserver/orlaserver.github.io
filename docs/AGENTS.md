@@ -60,6 +60,8 @@ These are hard rules, not preferences.
 
 ## Explain every code block
 
+In API references, describe each operation before its own code block. Include the HTTP method and full path. For compatible endpoints, link to the corresponding upstream operation.
+
 Never drop a code block into a page without saying what it does.
 Before or after each block, explain what the commands do and what
 every meaningful flag means. The reader should understand the block

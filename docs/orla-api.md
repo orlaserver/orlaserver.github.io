@@ -6,42 +6,234 @@ Use the Orla server origin as the base URL. The local default is `http://localho
 
 Send `X-Orla-Stage` to identify the stage. Use `X-Orla-Workflow-Run` to group related calls and `X-Orla-Mapping` to select a named mapping.
 
-- `POST /v1/chat/completions` accepts OpenAI Chat Completions requests.
-- `POST /v1/responses` accepts OpenAI Responses requests over HTTP.
-- `POST /v1/messages` accepts Anthropic Messages requests. Use `POST /v1/messages/count_tokens` with a backend that supports native token counting.
-- `POST /v1beta/models/{model}:generateContent` accepts Gemini requests. For streaming, use `POST /v1beta/models/{model}:streamGenerateContent?alt=sse`.
+Send an OpenAI Chat Completions request.
+
+```http
+POST /v1/chat/completions
+```
+
+Send an OpenAI Responses request over HTTP.
+
+```http
+POST /v1/responses
+```
+
+Send an Anthropic Messages request.
+
+```http
+POST /v1/messages
+```
+
+Count input tokens with a backend that supports native token counting.
+
+```http
+POST /v1/messages/count_tokens
+```
+
+Generate a Gemini response.
+
+```http
+POST /v1beta/models/{model}:generateContent
+```
+
+Stream a Gemini response as server-sent events.
+
+```http
+POST /v1beta/models/{model}:streamGenerateContent?alt=sse
+```
 
 For feedback on a Chat Completions call, take the completion ID from the response body’s `id`. For the other generation formats, read `X-Orla-Completion-ID`. See the [inference protocol details](https://github.com/harvard-cns/orla/blob/main/docs/proxy.md).
 
 ## Tools and Feedback
 
-- `POST /v1/tools/{kind}` invokes a registered tool backend through a stage.
-- `POST /v1/feedback` records feedback for a completion.
+Invoke a registered tool backend through a stage.
 
-## Backends, Stages, and Mappings
+```http
+POST /v1/tools/{kind}
+```
 
-These paths start with `/api/v1`.
+Record feedback for a completion.
 
-- **Backends.** Use `POST /backends` to register a backend and `GET /backends` to list registrations. Use `GET`, `PATCH`, or `DELETE /backends/{name}` to inspect, update, or remove a registration.
-- **Stages.** Use `GET /stages` to list stages. Use `GET`, `PUT`, `PATCH`, or `DELETE /stages/{id}` to inspect, set, update, or remove a stage.
-- **Mappings.** Use `POST /mappings` to save a named mapping and `GET /mappings` to list them. Use `GET` or `DELETE /mappings/{name}` to inspect or remove one.
+```http
+POST /v1/feedback
+```
+
+## Backends
+
+Register a backend.
+
+```http
+POST /api/v1/backends
+```
+
+List registered backends.
+
+```http
+GET /api/v1/backends
+```
+
+Inspect a backend by name.
+
+```http
+GET /api/v1/backends/{name}
+```
+
+Update selected backend settings.
+
+```http
+PATCH /api/v1/backends/{name}
+```
+
+Remove a backend registration.
+
+```http
+DELETE /api/v1/backends/{name}
+```
+
+## Stages
+
+List stages.
+
+```http
+GET /api/v1/stages
+```
+
+Inspect a stage’s settings.
+
+```http
+GET /api/v1/stages/{id}
+```
+
+Set the configuration for a stage.
+
+```http
+PUT /api/v1/stages/{id}
+```
+
+Update selected stage settings.
+
+```http
+PATCH /api/v1/stages/{id}
+```
+
+Delete a stage.
+
+```http
+DELETE /api/v1/stages/{id}
+```
+
+## Mappings
+
+Save a named mapping.
+
+```http
+POST /api/v1/mappings
+```
+
+List saved mappings.
+
+```http
+GET /api/v1/mappings
+```
+
+Read a mapping by name.
+
+```http
+GET /api/v1/mappings/{name}
+```
+
+Remove a named mapping.
+
+```http
+DELETE /api/v1/mappings/{name}
+```
 
 ## Policies
 
-Use `GET` to inspect each configuration and `PUT` to set it.
+Inspect the configuration for dynamic backend selection.
 
-- `/api/v1/stage-mapper` configures backend selection for individual requests. See [Dynamic Stage Mapping](stage-mapper.md).
-- `/api/v1/scheduler/policy` configures how to select the next queued request. See [Custom Scheduling](custom-scheduler.md).
-- `/api/v1/costs/policy` sets the price refresh interval in milliseconds with `refresh_interval_ms`. See [Dynamic Pricing](dynamic-costs.md).
+```http
+GET /api/v1/stage-mapper
+```
+
+Configure the external mapper. See [Dynamic Stage Mapping](stage-mapper.md).
+
+```http
+PUT /api/v1/stage-mapper
+```
+
+Read the active scheduling policy.
+
+```http
+GET /api/v1/scheduler/policy
+```
+
+Set the policy for choosing the next queued request. See [Custom Scheduling](custom-scheduler.md).
+
+```http
+PUT /api/v1/scheduler/policy
+```
+
+Read the current price refresh interval.
+
+```http
+GET /api/v1/costs/policy
+```
+
+Set the interval in milliseconds with `refresh_interval_ms`. See [Dynamic Pricing](dynamic-costs.md).
+
+```http
+PUT /api/v1/costs/policy
+```
 
 ## Measurements
 
-- `GET /api/v1/stages/{id}/completions` lists calls for a stage.
-- `GET /api/v1/stages/{id}/feedback` reads feedback for that stage.
-- `GET /api/v1/stages/{id}/metrics` reads stage metrics.
-- `GET /api/v1/workflows/{run}/completions` lists calls for one run. Use the value sent in `X-Orla-Workflow-Run`. To inspect saved inputs and outputs, enable [Request and Response Capture](capturing-io.md) before the run.
-- `GET /api/v1/costs` reads cost totals by mapping.
+List calls for a stage.
+
+```http
+GET /api/v1/stages/{id}/completions
+```
+
+Read feedback for a stage.
+
+```http
+GET /api/v1/stages/{id}/feedback
+```
+
+Read metrics for a stage.
+
+```http
+GET /api/v1/stages/{id}/metrics
+```
+
+List calls for one run using its `X-Orla-Workflow-Run` value. To inspect saved inputs and outputs, enable [Request and Response Capture](capturing-io.md) before the run.
+
+```http
+GET /api/v1/workflows/{run}/completions
+```
+
+Read cost totals by mapping.
+
+```http
+GET /api/v1/costs
+```
 
 ## Health and Monitoring
 
-Use `GET /healthz` to check that the daemon is alive. Use `GET /readyz` to check database readiness. Scrape `GET /metrics` for Prometheus metrics.
+Check whether the daemon is alive.
+
+```http
+GET /healthz
+```
+
+Check whether the daemon can reach its database.
+
+```http
+GET /readyz
+```
+
+Collect metrics in Prometheus format.
+
+```http
+GET /metrics
+```

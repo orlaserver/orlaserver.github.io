@@ -4,28 +4,95 @@ Use this reference to check whether an existing Sprites client can run against a
 
 ## Kittens
 
-- `POST /v1/sprites` creates a named kitten. Send a JSON object such as `{"name":"olive"}`. You can also supply `image` and `environment`. Expect HTTP 201 on success or 409 if the name is taken.
-- `GET /v1/sprites` lists kittens. Use `?prefix=oli` to filter by name.
-- `GET /v1/sprites/{name}` returns the kitten’s identity and creation time.
-- `DELETE /v1/sprites/{name}` deletes the sandbox and its checkpoints. Expect HTTP 204 on success.
+Create a kitten. Send a JSON body such as `{"name":"olive"}`. Optionally supply `image` and `environment`. Expect 201 on success or 409 if the name is taken. [Fly’s create a sprite reference](https://docs.fly.io/sprites/api/sprites/create-a-sprite).
+
+```http
+POST /v1/sprites
+```
+
+List kittens. Add `?prefix=oli` to filter by name. [Fly’s list sprites reference](https://docs.fly.io/sprites/api/sprites/list-sprites).
+
+```http
+GET /v1/sprites
+```
+
+Look up a kitten’s identity and creation time. [Fly’s get a sprite reference](https://docs.fly.io/sprites/api/sprites/get-a-sprite).
+
+```http
+GET /v1/sprites/{name}
+```
+
+Delete the sandbox and its checkpoints. Expect 204 on success. [Fly’s delete a sprite reference](https://docs.fly.io/sprites/api/sprites/delete-a-sprite).
+
+```http
+DELETE /v1/sprites/{name}
+```
 
 ## Commands and Sessions
 
-Connect to `/v1/sprites/{name}/exec` over WebSocket. Repeat the `cmd` query parameter for the program and each argument. For example, `?cmd=cat&cmd=/tmp/answer.txt` reads a file as command output. Foreground commands return line-oriented stdout and stderr plus an exit code. Use file download for binary output. Request a terminal with `tty=true` when you need stdin.
+Open a WebSocket connection to execute a command. Repeat `cmd` for the program and each argument. Set `tty=true` for interactive input. For foreground commands, read line-oriented stdout, stderr, and the exit code. Use file download for binary output. [Fly’s execute command reference](https://docs.fly.io/sprites/api/websockets/execute-command).
 
-Use HTTP `GET /v1/sprites/{name}/exec` to list sessions. Reattach over WebSocket at `/v1/sprites/{name}/exec/{session}`. Orla also accepts `HEAD /v1/sprites/{name}/exec` as an authenticated endpoint probe. For the wire format, see Fly’s [exec messages](https://docs.fly.io/sprites/api/websockets/execute-command) and [session attachment protocol](https://docs.fly.io/sprites/api/websockets/attach-to-exec-session).
+```http
+GET /v1/sprites/{name}/exec
+```
+
+List sessions with a regular HTTP request to the same path. [Fly’s list exec sessions reference](https://docs.fly.io/sprites/api/exec/list-exec-sessions).
+
+```http
+GET /v1/sprites/{name}/exec
+```
+
+Reconnect to a terminal session over WebSocket using its session ID. [Fly’s attach to exec session reference](https://docs.fly.io/sprites/api/websockets/attach-to-exec-session).
+
+```http
+GET /v1/sprites/{name}/exec/{session}
+```
+
+Probe the managed Orla exec endpoint with your bearer token. Use the kitten lookup endpoint to check whether a particular kitten exists.
+
+```http
+HEAD /v1/sprites/{name}/exec
+```
 
 ## Files
 
-- `PUT /v1/sprites/{name}/fs/write` uploads the raw request body. Supply `path` and use `workingDir` to resolve a relative path. Set `mkdir=true` to create missing parent directories. The Go SDK spelling `mkdirParents=true` also works. Set `mode` to an octal permission such as `0600`. The default is `0644`.
-- `GET /v1/sprites/{name}/fs/read` downloads raw bytes using the same path parameters. Send a `Range` header for a partial download. A successful range request returns HTTP 206 and a `Content-Range` header.
+Upload raw bytes. Set `path` to the destination and `workingDir` to the base for relative paths. Use `mkdir=true` or `mkdirParents=true` to create missing parents. Set `mode` for octal permissions. The default is `0644`. [Fly’s write file reference](https://docs.fly.io/sprites/api/filesystem/write-file).
+
+```http
+PUT /v1/sprites/{name}/fs/write
+```
+
+Download raw bytes using the same path parameters. Send a `Range` header for a partial download. Expect 206 and a `Content-Range` header on success. [Fly’s read file reference](https://docs.fly.io/sprites/api/filesystem/read-file).
+
+```http
+GET /v1/sprites/{name}/fs/read
+```
 
 ## Checkpoints
 
-- `POST /v1/sprites/{name}/checkpoint` saves the filesystem. You can send a JSON object with a `comment`. Read the checkpoint ID from the response message’s `data` field.
-- `GET /v1/sprites/{name}/checkpoints` lists saved checkpoints, newest first.
-- `GET /v1/sprites/{name}/checkpoints/{id}` returns the checkpoint ID, creation time, and comment.
-- `POST /v1/sprites/{name}/checkpoints/{id}/restore` replaces the current sandbox under the same kitten name. Restart the agent from its saved files after restore. Running processes and terminal sessions end.
+Save the filesystem. To label the checkpoint, include a `comment` in the JSON body. Read the ID from the response message’s `data` field. [Fly’s create checkpoint reference](https://docs.fly.io/sprites/api/checkpoints/create-checkpoint).
+
+```http
+POST /v1/sprites/{name}/checkpoint
+```
+
+List saved checkpoints, newest first. [Fly’s list checkpoints reference](https://docs.fly.io/sprites/api/checkpoints/list-checkpoints).
+
+```http
+GET /v1/sprites/{name}/checkpoints
+```
+
+Read the ID, creation time, and comment for one checkpoint. [Fly’s get checkpoint reference](https://docs.fly.io/sprites/api/checkpoints/get-checkpoint).
+
+```http
+GET /v1/sprites/{name}/checkpoints/{id}
+```
+
+Replace the sandbox under the same kitten name. Running processes and terminal sessions end. Restart the agent from its saved files. [Fly’s restore checkpoint reference](https://docs.fly.io/sprites/api/checkpoints/restore-checkpoint).
+
+```http
+POST /v1/sprites/{name}/checkpoints/{id}/restore
+```
 
 ## Compatibility Limits
 
