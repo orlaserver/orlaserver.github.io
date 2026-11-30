@@ -6,4 +6,12 @@
   * [Custom scheduling](custom-scheduler.md)
   * [Dynamic pricing](dynamic-costs.md)
 * **Examples**
-  * [Agent examples](agent-examples.md)
+  * [Managed agents in Kittens](example-managed-agents-in-kittens.md)
+  * [Local model in a kitten](example-kitten-local-model.md)
+  * [Migrate a Sprites agent to Kittens](example-migrate-sprites.md)
+  * [Pydantic Deep Agents](example-pydantic-deep-agents.md)
+  * [LangChain Deep Agents](example-langchain-deep-agents.md)
+  * [Claude Code](example-claude-code.md)
+  * [Codex](example-codex.md)
+  * [OpenCode](example-opencode.md)
+  * [Pi](example-pi.md)

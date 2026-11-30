@@ -142,7 +142,7 @@ orlactl kitten attach olive SESSION_ID
 
 ## Migrate an existing Sprites application to Kittens
 
-Check your application’s calls against the [Sprites API support reference for Kittens](https://github.com/harvard-cns/orla/blob/main/docs/kittens.md#sprites-api-support). With Orla you can create, list, inspect, and delete kittens over HTTP. You can also create, list, inspect, and restore filesystem checkpoints. Use WebSocket exec to run commands. Orla does not implement Fly’s HTTP POST exec or session kill endpoints. Check those calls first if your client can list kittens but fails later in a run.
+For a worked example, follow [Migrate a Sprites agent to Kittens](example-migrate-sprites.md). Check your application’s calls against the [Sprites API support reference for Kittens](https://github.com/harvard-cns/orla/blob/main/docs/kittens.md#sprites-api-support). With Orla you can create, list, inspect, and delete kittens over HTTP. You can also create, list, inspect, and restore filesystem checkpoints. Use WebSocket exec to run commands. Orla does not implement Fly’s HTTP POST exec or session kill endpoints. Check those calls first if your client can list kittens but fails later in a run.
 
 You can upload scripts and download artifacts with the Sprites file write and read endpoints. Orla accepts binary data on both. Other filesystem operations require changes to your client. Applications that depend on services, public URLs, TCP forwarding, or Fly’s policy APIs also need changes before migration.
 
