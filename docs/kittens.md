@@ -66,7 +66,7 @@ orlactl kitten attach olive SESSION_ID
 
 ## Migrate an Existing Sprites Application to Kittens
 
-To move an existing agent, follow [Migrating From Sprites](example-migrate-sprites.md). Check your client’s operations against the [Sprites API support reference](https://github.com/harvard-cns/orla/blob/main/docs/kittens.md#sprites-api-support).
+To move an existing agent, follow [Migrating From Sprites](example-migrate-sprites.md). Check your client’s operations against the [Sprites API support reference](sprites-api.md).
 
 ## Clean Up
 

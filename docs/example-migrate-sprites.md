@@ -2,7 +2,7 @@
 
 Suppose you already run the [inventory agent](example-kitten-local-model.md) in a Fly Sprite. You want to move its Python script and its last answer to Orla, then run the same task in a kitten. This example assumes both files are in `/home/sprite` on Fly. Substitute your paths if they differ.
 
-You need the Fly CLI for Sprites (`sprite`), access to the source Sprite, and a managed Orla endpoint with file upload support. Set `ORLA_ADDR` and `ORLA_KITTEN_TOKEN` as described in the [Kittens guide](kittens.md). Before migrating another agent, check which [Sprites operations Orla supports](https://github.com/harvard-cns/orla/blob/main/docs/kittens.md#sprites-api-support).
+You need the Fly CLI for Sprites (`sprite`), access to the source Sprite, and a managed Orla endpoint with file upload support. Set `ORLA_ADDR` and `ORLA_KITTEN_TOKEN` as described in the [Kittens guide](kittens.md). Before migrating another agent, check which [Sprites operations Orla supports](sprites-api.md).
 
 ## Copy the Agent and its Saved Answer
 

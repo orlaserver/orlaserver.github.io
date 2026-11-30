@@ -41,4 +41,4 @@ codex --profile orla
 ```
 
 See the [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
-and the [Orla inference reference](https://github.com/harvard-cns/orla/blob/main/docs/proxy.md#inference-formats).
+and the [Orla inference reference](orla-api.md#inference).

@@ -18,3 +18,6 @@
   * [Ollama in a Kitten](example-kitten-local-model.md)
   * [Claude Code and Codex](example-kitten-harnesses.md)
   * [Migrating From Sprites](example-migrate-sprites.md)
+* **Reference**
+  * [Orla API](orla-api.md)
+  * [Sprites API Support](sprites-api.md)
