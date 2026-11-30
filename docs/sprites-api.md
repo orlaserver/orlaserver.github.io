@@ -2,6 +2,8 @@
 
 Use this reference to check whether an existing Sprites client can run against a managed Orla endpoint. Set the client’s base URL to the Orla server origin. Send `Authorization: Bearer <ORLA_KITTEN_TOKEN>` with every request, including the WebSocket handshake. The token grants access to all kittens on that deployment.
 
+For direct HTTP and WebSocket clients, you can replace the `/v1/sprites` prefix in every path below with `/v1/kittens`. Both prefixes use the same token and address the same kittens, sessions, and checkpoints. When using Fly’s SDK, pass the server origin as the base URL. The SDK appends `/v1/sprites` itself.
+
 ## Kittens
 
 Create a kitten. Send a JSON body such as `{"name":"olive"}`. Optionally supply `image` and `environment`. Expect 201 on success or 409 if the name is taken. [Fly’s create a sprite reference](https://docs.fly.io/sprites/api/sprites/create-a-sprite).

@@ -1,6 +1,6 @@
 # Orla API
 
-Use the Orla server origin as the base URL. The local default is `http://localhost:8081`. Send JSON for inference and configuration requests. For managed sandboxes under `/v1/sprites`, see [Sprites API Support](sprites-api.md).
+Use the Orla server origin as the base URL. The local default is `http://localhost:8081`. Send JSON for inference and configuration requests. For managed sandboxes under `/v1/kittens` or its Sprites-compatible path `/v1/sprites`, see [Sprites API Support](sprites-api.md).
 
 ## Inference
 
