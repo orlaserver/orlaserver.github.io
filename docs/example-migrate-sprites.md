@@ -1,80 +1,64 @@
 # Migrating From Sprites
 
-Suppose you already run the [inventory agent](example-kitten-local-model.md) in a Fly Sprite. You want to move its Python script and its last answer to Orla, then run the same task in a kitten. This example assumes both files are in `/home/sprite` on Fly. Substitute your paths if they differ.
+To run an existing Sprites API client against Kittens, point it at your Orla server and use an Orla kitten token. This example uses the same Python agent on both endpoints. The agent runs locally with Ollama. Its tool uses Fly’s Python SDK to read `/etc/os-release` inside the selected sandbox.
 
-You need the Fly CLI for Sprites (`sprite`), access to the source Sprite, and a managed Orla endpoint with file upload support. Set `ORLA_ADDR` and `ORLA_KITTEN_TOKEN` as described in the [Kittens guide](kittens.md). Before migrating another agent, check which [Sprites operations Orla supports](sprites-api.md).
+![Terminal demo of the same Python agent identifying the operating system on a Fly Sprite and an Orla kitten](sprites-migration.gif)
 
-## Copy the Agent and its Saved Answer
+## The Client Change
 
-From an empty local directory, set the name of the existing Fly Sprite.
+Pass the server origin when you initialize the client. Fly’s SDK adds the API path. If your application already reads the base URL and token from configuration, you only need to change those values.
+
+```python
+client = SpritesClient(
+    token=os.environ["SPRITE_TOKEN"],
+    base_url=os.getenv("SPRITE_BASE_URL", "https://api.sprites.dev"),
+)
+```
+
+The tool uses the same SDK call on both services.
+
+```python
+release = (sandbox.filesystem("/etc") / "os-release").read_text()
+```
+
+## Try It on Kittens
+
+You need uv, Ollama, and a managed Orla endpoint with file read support. Set `ORLA_ADDR` and `ORLA_KITTEN_TOKEN` as described in the [Kittens guide](kittens.md). You can try the example without a Fly account.
+
+Download the [Python agent](https://github.com/harvard-cns/orla/blob/main/examples/kittens/sprites_agent.py). Its script metadata pins the dependencies for uv.
 
 ```bash
-export SOURCE_SPRITE=olive
+curl -fsSL https://raw.githubusercontent.com/harvard-cns/orla/main/examples/kittens/sprites_agent.py -o agent.py
 ```
 
-Download the agent script using Fly’s file read endpoint.
+Download the model to your local Ollama server.
 
 ```bash
-sprite api "/v1/sprites/$SOURCE_SPRITE/fs/read?path=/home/sprite/olive.py&workingDir=/home/sprite" -- --fail --silent --show-error --output olive.py
+ollama pull qwen3:4b-instruct
 ```
 
-Download the agent’s last answer to a separate file.
+Point the agent at the local Ollama server.
 
 ```bash
-sprite api "/v1/sprites/$SOURCE_SPRITE/fs/read?path=/home/sprite/answer.txt&workingDir=/home/sprite" -- --fail --silent --show-error --output answer.txt
+export OLLAMA_BASE_URL=http://localhost:11434/v1
 ```
 
-Create a new kitten on Orla for the migration.
+Create a kitten for the agent to inspect.
 
 ```bash
-orlactl kitten create olive-migration
+orlactl kitten create olive
 ```
 
-Set the destination URL for the kitten.
+Run the agent with your Orla endpoint and token. The first output line comes from the sandbox file. The second is the model’s answer.
 
 ```bash
-export KITTEN_URL="$ORLA_ADDR/v1/sprites/olive-migration"
+SPRITE_BASE_URL="$ORLA_ADDR" SPRITE_TOKEN="$ORLA_KITTEN_TOKEN" SPRITE_NAME=olive uv run agent.py
 ```
 
-Upload the script to the kitten. The bearer token belongs to your Orla deployment.
+Delete the example kitten when you finish.
 
 ```bash
-curl --fail-with-body -H "Authorization: Bearer $ORLA_KITTEN_TOKEN" \
-  -X PUT --data-binary @olive.py "$KITTEN_URL/fs/write?workingDir=/tmp&path=olive.py"
+orlactl kitten rm olive
 ```
 
-Upload the saved answer to the same directory.
-
-```bash
-curl --fail-with-body -H "Authorization: Bearer $ORLA_KITTEN_TOKEN" \
-  -X PUT --data-binary @answer.txt "$KITTEN_URL/fs/write?workingDir=/tmp&path=answer.txt"
-```
-
-Compare the saved answer with the copy on Fly before running the agent again. A successful comparison prints nothing.
-
-```bash
-orlactl kitten exec olive-migration -- cat /tmp/answer.txt | diff answer.txt -
-```
-
-## Run the Migrated Agent
-
-Install the agent’s dependencies in the kitten.
-
-```bash
-orlactl kitten exec olive-migration -- python -m pip install 'pydantic-ai-slim[openai]'
-```
-
-Set `OLLAMA_BASE_URL` to a model endpoint reachable from the kitten. Use the same Qwen model as in the [local model example](example-kitten-local-model.md). Run the script from `/tmp` so it writes its next answer alongside the original.
-
-```bash
-orlactl kitten exec --env OLLAMA_BASE_URL olive-migration -- sh -c 'cd /tmp && python olive.py'
-```
-
-Expect the inventory tool to report 12 and 7 boxes. Check the new answer for a total of 19. Once you have verified the result, switch your application to the Orla server origin. For example, in a Go application using Fly’s SDK, change the client initialization. The SDK appends the API path to the origin.
-
-```go
-client := sprites.New(os.Getenv("ORLA_KITTEN_TOKEN"),
-    sprites.WithBaseURL(os.Getenv("ORLA_ADDR")))
-```
-
-Start a new session on Orla. Fly checkpoint IDs and live sessions belong to the original Sprite.
+Before switching your own agent, check the [supported Sprites operations](sprites-api.md). This example exercises file reads. Existing files, sessions, and checkpoints stay on the deployment where you created them.

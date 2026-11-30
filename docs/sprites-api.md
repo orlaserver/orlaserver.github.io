@@ -100,4 +100,6 @@ POST /v1/sprites/{name}/checkpoints/{id}/restore
 
 Orla does not implement HTTP POST exec, session termination, the control WebSocket, or filesystem operations beyond read and write. Applications that use Fly-hosted URLs, TCP forwarding, services, network policies, or automatic wake from idle need changes before migration. Fly session and checkpoint IDs belong to the source deployment.
 
+With Fly’s Python SDK v0.7.2, we verified filesystem reads on both endpoints. Its default non-TTY command client requests stdin even for output-only commands. Orla rejects that request.
+
 We test the supported client operations with Fly’s Sprites Go SDK v0.2.2 against an OpenSandbox worker. For a worked migration, see [Migrating From Sprites](example-migrate-sprites.md). For Fly’s full endpoint list, see the [Sprites API reference](https://docs.fly.io/sprites/api).
