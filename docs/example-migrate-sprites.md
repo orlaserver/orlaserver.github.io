@@ -70,4 +70,11 @@ Set `OLLAMA_BASE_URL` to a model endpoint reachable from the kitten. Use the sam
 orlactl kitten exec --env OLLAMA_BASE_URL olive-migration -- sh -c 'cd /tmp && python olive.py'
 ```
 
-Expect the inventory tool to report 12 and 7 boxes. Check the new answer for a total of 19. Once you have verified the result, point your application’s Sprites client at `ORLA_ADDR` and use the Orla bearer token. Start a new session on Orla. Fly checkpoint IDs and live sessions belong to the original Sprite.
+Expect the inventory tool to report 12 and 7 boxes. Check the new answer for a total of 19. Once you have verified the result, switch your application to the Orla server origin. For example, in a Go application using Fly’s SDK, change the client initialization. The SDK appends the API path to the origin.
+
+```go
+client := sprites.New(os.Getenv("ORLA_KITTEN_TOKEN"),
+    sprites.WithBaseURL(os.Getenv("ORLA_ADDR")))
+```
+
+Start a new session on Orla. Fly checkpoint IDs and live sessions belong to the original Sprite.

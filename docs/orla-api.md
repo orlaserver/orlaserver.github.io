@@ -32,7 +32,7 @@ Use `GET` to inspect each configuration and `PUT` to set it.
 
 - `/api/v1/stage-mapper` configures backend selection for individual requests. See [Dynamic Stage Mapping](stage-mapper.md).
 - `/api/v1/scheduler/policy` configures how to select the next queued request. See [Custom Scheduling](custom-scheduler.md).
-- `/api/v1/costs/policy` configures cost tracking. See [Dynamic Pricing](dynamic-costs.md).
+- `/api/v1/costs/policy` sets the price refresh interval in milliseconds with `refresh_interval_ms`. See [Dynamic Pricing](dynamic-costs.md).
 
 ## Measurements
 
