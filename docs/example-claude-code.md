@@ -1,4 +1,4 @@
-# Use Claude Code With an Orla Stage
+# Claude Code on Orla
 
 Use a native Anthropic Messages backend that supports token counting.
 Register it with `orlactl`. The `anthropic-messages:` prefix selects the

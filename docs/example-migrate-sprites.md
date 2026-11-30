@@ -1,4 +1,4 @@
-# Migrate an Agent From Sprites to Kittens
+# Migrating From Sprites
 
 Suppose you already run the [inventory agent](example-kitten-local-model.md) in a Fly Sprite. You want to move its Python script and its last answer to Orla, then run the same task in a kitten. This example assumes both files are in `/home/sprite` on Fly. Substitute your paths if they differ.
 

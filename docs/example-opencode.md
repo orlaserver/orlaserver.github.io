@@ -1,4 +1,4 @@
-# Use OpenCode With an Orla Stage
+# OpenCode on Orla
 
 Use OpenCode 2 and the local backend from the [quickstart](quickstart.md).
 Map the `opencode` stage to `local-qwen`.

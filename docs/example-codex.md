@@ -1,4 +1,4 @@
-# Use Codex With an Orla Stage
+# Codex on Orla
 
 Register a native OpenAI Responses backend for Codex. The
 `openai-responses:` prefix selects the native protocol. Set `OPENAI_API_KEY`

@@ -1,4 +1,4 @@
-# Run a Python Agent in a Kitten
+# Python in a Kitten
 
 Run a Python agent on an Orla worker and retrieve its result after the process exits. This example uses the Pydantic AI test model so you can try it without an inference account. Set `ORLA_ADDR` and `ORLA_KITTEN_TOKEN` for your deployment as described in the [Kittens guide](kittens.md).
 
@@ -40,7 +40,7 @@ Read the saved result in a second call. You should see `kitten online` again.
 orlactl kitten exec olive -- cat /tmp/agent-result
 ```
 
-Delete the kitten when you finish.
+To try a harness in Olive, continue to [Claude Code and Codex](example-kitten-harnesses.md). Otherwise, delete Olive when you finish.
 
 ```bash
 orlactl kitten rm olive

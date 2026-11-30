@@ -1,18 +1,6 @@
-# Look Up Prices With Pydantic Deep Agents
+# Pydantic AI Deep Agent
 
-Use Orla for the model calls inside an agent. In the Python examples, you
-set `X-Orla-Stage` to `catalog` on every model call. You also send a run ID
-to group the calls from the tool loop. For the Python examples, install
-uv and follow the [quickstart](quickstart.md) to register a local Ollama
-backend. You can also use another Chat Completions backend with tool support.
-The Python clients use `orla` as a placeholder key for the local daemon.
-
-Map the `catalog` stage to that backend. Use your backend's name if it differs
-from `local-qwen`.
-
-```bash
-orlactl stage map catalog local-qwen
-```
+Follow the [catalog stage setup](agent-examples.md#catalog-stage) before running this example.
 
 Run the catalog example to calculate the price of one notebook and two pens.
 You use a local Python function to look up the prices. Pydantic Deep Agents
