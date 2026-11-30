@@ -1,4 +1,4 @@
-# Dynamic stage mapping
+# Dynamic Stage Mapping
 
 Use a stage mapping to assign a backend to a stage. To choose a backend
 for each request, configure an external mapper. You can base the decision

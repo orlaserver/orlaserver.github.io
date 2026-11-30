@@ -1,4 +1,4 @@
-# Managed agents in Kittens
+# Run a Python Agent in a Kitten
 
 Run a Python agent on an Orla worker and retrieve its result after the process exits. This example uses the Pydantic AI test model so you can try it without an inference account. Set `ORLA_ADDR` and `ORLA_KITTEN_TOKEN` for your deployment as described in the [Kittens guide](kittens.md).
 

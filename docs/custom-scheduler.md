@@ -1,4 +1,4 @@
-# Custom scheduling
+# Custom Scheduling
 
 By default, requests waiting for a backend start in arrival order. You can
 configure a scheduling service to choose the next request when a slot opens.

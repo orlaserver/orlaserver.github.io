@@ -1,4 +1,4 @@
-# Dynamic pricing
+# Dynamic Pricing
 
 Configure a price endpoint when a backend's input or output price changes
 over time. Return both rates in USD per million tokens. Orla polls the

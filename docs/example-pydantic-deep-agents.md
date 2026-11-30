@@ -1,4 +1,4 @@
-# Pydantic Deep Agents
+# Look Up Prices With Pydantic Deep Agents
 
 Use Orla for the model calls inside an agent. In the Python examples, you
 set `X-Orla-Stage` to `catalog` on every model call. You also send a run ID

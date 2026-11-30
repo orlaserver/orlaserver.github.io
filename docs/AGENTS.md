@@ -86,6 +86,8 @@ Right:
 
 ## Headings
 
+Use title case for page titles, section headings, and sidebar labels. Give each example a title that names the task and the tool used. Match the sidebar label to the page title.
+
 A heading names what a section contains. Make it a meaningful noun
 phrase, such as "Inference providers" or "Cost, latency, and
 feedback".

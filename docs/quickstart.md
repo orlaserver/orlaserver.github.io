@@ -5,7 +5,7 @@ Go 1.27.4 or later, an empty Postgres 14+ database, and
 [Ollama](https://ollama.com/download). You can follow this guide without an
 API key.
 
-## Local setup
+## Local Setup
 
 Start Ollama. If you installed only the CLI, run the following command in
 its own terminal.
@@ -52,7 +52,7 @@ Check the daemon's readiness. Expect HTTP 200 once Orla can reach Postgres.
 curl -i http://localhost:8081/readyz
 ```
 
-## First request
+## First Request
 
 Register Qwen3 as a backend named `local-qwen`. Point `--endpoint` at
 Ollama's local Chat Completions base URL. Set `--model` to the model ID

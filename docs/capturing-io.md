@@ -1,4 +1,4 @@
-# Stage capture
+# Request and Response Capture
 
 Enable capture to inspect the requests and responses for a stage. In a
 two-stage agent, you can compare the output of one stage with the input

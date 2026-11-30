@@ -1,4 +1,4 @@
-# Pi
+# Use Pi With an Orla Stage
 
 Map the `pi` stage to the local backend from the [quickstart](quickstart.md).
 

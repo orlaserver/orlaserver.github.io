@@ -1,4 +1,4 @@
-# Run an agent in a kitten
+# Kittens
 
 Kittens are fungible workers for agents. You run an agent in a Linux sandbox on your own infrastructure. If you replace the worker, you can restore the agent’s saved disk state and restart it under the same kitten name. Orla Kittens is an open-source alternative to [Fly.io’s Sprites](https://fly.io/sprites/).
 
@@ -22,7 +22,7 @@ go install github.com/harvard-cns/orla/cmd/orlactl@main
 
 Operators need PostgreSQL and an [OpenSandbox worker](https://github.com/alibaba/OpenSandbox/tree/main/server) with PTY and snapshot support. On the Orla server, set `ORLA_KITTEN_TOKEN`, `OPEN_SANDBOX_DOMAIN`, `OPEN_SANDBOX_PROTOCOL`, and the worker credential `OPEN_SANDBOX_API_KEY`. Use HTTPS for remote connections. Keep worker credentials on the server.
 
-## Create a kitten
+## Create a Kitten
 
 Create a kitten named `olive`. The default image includes Python 3.12. Use the name in later commands.
 
@@ -30,7 +30,7 @@ Create a kitten named `olive`. The default image includes Python 3.12. Use the n
 orlactl kitten create olive
 ```
 
-## Run a Python agent
+## Run a Python Agent
 
 To run this example from a checkout, follow the [managed agent example in the Orla repository](https://github.com/harvard-cns/orla/tree/main/examples/kittens).
 
@@ -100,7 +100,7 @@ The expected answer is `kitten online`.
 
 To send model calls through Orla, use an endpoint reachable from inside the kitten. Follow the stage configuration for your harness in the [agent examples](agent-examples.md).
 
-## Checkpoint and restore
+## Checkpoint and Restore
 
 Request a checkpoint after your agent has saved its session and finished writing files.
 
@@ -120,7 +120,7 @@ Read the saved agent result.
 orlactl kitten exec olive -- cat /tmp/agent-result
 ```
 
-## Reconnect to a running program
+## Reconnect to a Running Program
 
 Start an interactive shell. You can launch an agent from this shell.
 
@@ -140,7 +140,7 @@ Reconnect with the session ID from the list.
 orlactl kitten attach olive SESSION_ID
 ```
 
-## Migrate an existing Sprites application to Kittens
+## Migrate an Existing Sprites Application to Kittens
 
 For a worked example, follow [Migrate a Sprites agent to Kittens](example-migrate-sprites.md). Check your application’s calls against the [Sprites API support reference for Kittens](https://github.com/harvard-cns/orla/blob/main/docs/kittens.md#sprites-api-support). With Orla you can create, list, inspect, and delete kittens over HTTP. You can also create, list, inspect, and restore filesystem checkpoints. Use WebSocket exec to run commands. Orla does not implement Fly’s HTTP POST exec or session kill endpoints. Check those calls first if your client can list kittens but fails later in a run.
 
@@ -160,7 +160,7 @@ Run a representative command through your application before switching traffic. 
 
 We test execution, terminal reattachment, and checkpoint restore with Fly’s Sprites Go SDK v0.2.2. If you use another client, exercise the same operations your application uses against a test kitten.
 
-## Clean up
+## Clean Up
 
 Delete the kitten and its checkpoints when you finish.
 
@@ -168,7 +168,7 @@ Delete the kitten and its checkpoints when you finish.
 orlactl kitten rm olive
 ```
 
-## Test a deployment
+## Test a Deployment
 
 From an Orla checkout, run the integration test against a disposable deployment. Use an operator token for that deployment. The test creates a kitten, disconnects from a running shell, reattaches, restores a checkpoint, and deletes the kitten.
 

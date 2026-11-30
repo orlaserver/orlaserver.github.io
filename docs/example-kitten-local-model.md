@@ -1,4 +1,4 @@
-# Local model in a kitten
+# Run a Pydantic AI Agent With Ollama in a Kitten
 
 Run a Pydantic AI inventory agent in Olive. The agent calls a Python tool to count boxes on two shelves and asks a local Qwen model for the total. You can read the answer from a file after the agent exits.
 

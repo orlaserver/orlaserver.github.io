@@ -1,37 +1,37 @@
-# Agent examples
+# Agent Examples
 
 <a id="managed-agents-in-kittens"></a>
 
-- [Managed agents in Kittens](example-managed-agents-in-kittens.md)
+- [Run a Python Agent in a Kitten](example-managed-agents-in-kittens.md)
 
 <a id="local-model-in-a-kitten"></a>
 
-- [Local model in a kitten](example-kitten-local-model.md)
+- [Run a Pydantic AI Agent With Ollama in a Kitten](example-kitten-local-model.md)
 
 <a id="migrate-a-sprites-agent-to-kittens"></a>
 
-- [Migrate a Sprites agent to Kittens](example-migrate-sprites.md)
+- [Migrate an Agent From Sprites to Kittens](example-migrate-sprites.md)
 
 <a id="pydantic-deep-agents"></a>
 
-- [Pydantic Deep Agents](example-pydantic-deep-agents.md)
+- [Look Up Prices With Pydantic Deep Agents](example-pydantic-deep-agents.md)
 
 <a id="langchain-deep-agents"></a>
 
-- [LangChain Deep Agents](example-langchain-deep-agents.md)
+- [Look Up Prices With LangChain Deep Agents](example-langchain-deep-agents.md)
 
 <a id="claude-code"></a>
 
-- [Claude Code](example-claude-code.md)
+- [Use Claude Code With an Orla Stage](example-claude-code.md)
 
 <a id="codex"></a>
 
-- [Codex](example-codex.md)
+- [Use Codex With an Orla Stage](example-codex.md)
 
 <a id="opencode"></a>
 
-- [OpenCode](example-opencode.md)
+- [Use OpenCode With an Orla Stage](example-opencode.md)
 
 <a id="pi"></a>
 
-- [Pi](example-pi.md)
+- [Use Pi With an Orla Stage](example-pi.md)
